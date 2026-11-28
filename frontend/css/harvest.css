@@ -1,0 +1,212 @@
+/* Harvest artwork and shared service-page palette */
+:root {
+  --navy: #102447;
+  --gold: #edbc55;
+  --saffron: #d99030;
+  --cream: #fff4d9;
+  --ink: #292019;
+  --gold-edge: #9a681e;
+  --parchment: linear-gradient(115deg, #fff2cb, #f7d88d 62%, #ecc071);
+  --gilded: linear-gradient(130deg, #ffe5a3, #edb54c);
+  --seal: url("../images/pds-seal.webp");
+  --weave: url("../images/woven-border.webp");
+}
+.harvest-menu { display: none; }
+.harvest-seal { border-radius: 50%; object-fit: contain; float: left; margin-inline-end: 1rem; }
+@media screen {
+  body[data-harvest] { background: var(--cream); color: var(--ink); }
+  body[data-harvest]:not(:has(#main-content .rp-hero)) {
+    --rail: clamp(0px, 16vw, 360px);
+    background: var(--cream);
+    isolation: isolate;
+  }
+  body[data-harvest]:not(:has(.rp-hero))::before,
+  body[data-harvest]:not(:has(.rp-hero))::after {
+    content: ""; position: fixed; inset-block: 0; width: var(--rail);
+    pointer-events: none; z-index: -1; opacity: 1; transform: none;
+    background: url("../images/wheat-terraces.webp") center bottom / cover no-repeat;
+  }
+  body[data-harvest]:not(:has(.rp-hero))::before { left: 0; }
+  body[data-harvest]:not(:has(.rp-hero))::after { left: auto; right: 0; background-image: url("../images/harvest-farmers.webp"); }
+  body[data-harvest]:not(:has(.rp-hero)) > :is(main,section.hero) {
+    width: calc(100% - 2 * var(--rail)) !important; max-width: none;
+    box-sizing: border-box; margin: 0 auto !important; padding: clamp(20px,3vw,52px);
+    background: var(--parchment) !important; color: var(--ink); min-width: 0;
+  }
+  body[data-harvest] :is(header,.rp-header-inner,.brand-header-inner,.header-inner) {
+    background: linear-gradient(105deg,#e6ac4c,#ffe3a2 48%,#e6aa49) !important;
+    color: var(--navy); max-width: 100%; box-sizing: border-box;
+  }
+  body[data-harvest] header { border-block: 5px solid var(--gold-edge); border-image: var(--weave) 5 repeat; }
+  body[data-harvest] :is(.rp-header-inner,.brand-header-inner,.header-inner) { flex-wrap: wrap; height: auto !important; gap: 1rem; }
+  body[data-harvest] header :is(.rp-brand-text *, .brand-title,.brand-subtitle,.rp-brand-copy small,.rp-brand-copy strong,h1,h2,p,small,header > div > strong) {
+    color: var(--navy) !important; -webkit-text-fill-color: var(--navy); text-shadow: none;
+  }
+  body[data-harvest] :is(.rp-brand-mark,.brand-emblem,.admin-emblem,.rp-emblem,.emblem) {
+    display: inline-block; position: static !important; flex: 0 0 64px;
+    width: 64px !important; height: 64px !important; padding: 0 !important;
+    background: var(--seal) center / cover !important; border: 2px solid var(--gold-edge);
+    border-radius: 50%; font-size: 0 !important; color: transparent !important; transform: none;
+  }
+  body[data-harvest] header :is(.rp-brand-mark,.brand-emblem,.admin-emblem,.rp-emblem,.emblem)::before,
+  body[data-harvest] header :is(.rp-brand-mark,.brand-emblem,.admin-emblem,.rp-emblem,.emblem)::after,
+  body[data-harvest] header :is(.brand-emblem,.admin-emblem,.emblem) > *,
+  body[data-harvest] .rp-emblem:has(~ .rp-brand-lockup) { display: none !important; }
+  body[data-harvest] :is(.rp-brand-lockup,.rp-brand,.brand) { align-items: center; gap: 1rem; min-width: 0; }
+  body[data-harvest] :is(nav,.rp-nav-wrap,.main-nav,.navigation) { background: var(--navy) !important; color: var(--cream); }
+  body[data-harvest] nav a { color: var(--cream) !important; }
+  body[data-harvest] nav :is(a.active,a[aria-current="page"],a:hover) { background: var(--gilded) !important; color: var(--navy) !important; border-radius: .5rem; }
+  body[data-harvest] .rp-nav-wrap .rp-nav {
+    display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between;
+    gap: .5rem 1rem; width: 100%; max-width: none; height: auto; margin: 0;
+    padding: .5rem clamp(.75rem,2vw,2rem); box-sizing: border-box; border-radius: 0;
+  }
+  body[data-harvest] .rp-nav .rp-nav-links,
+  body[data-harvest] .rp-nav .rp-nav-right {
+    display: flex; align-items: center; flex: 0 1 auto !important; flex-wrap: wrap;
+    gap: .3rem !important; width: auto; max-width: 100%; padding: 0 !important; overflow: visible;
+  }
+  body[data-harvest] .rp-nav .rp-nav-right { margin-inline-start: auto !important; }
+  body[data-harvest] .rp-nav .rp-nav-link { padding: .55rem .75rem; flex: none; margin: 0; transform: none; }
+  body[data-harvest] .rp-nav .rp-nav-link::after { display: none; }
+  body[data-harvest] .rp-nav-right :is(div,strong,span) { width: auto !important; white-space: nowrap; flex-shrink: 0; }
+  body[data-harvest] #main-content > .rp-hero {
+    display: grid; place-items: center; isolation: isolate; position: relative; box-sizing: border-box;
+    height: auto !important; aspect-ratio: auto; min-height: clamp(365px,33vw,600px);
+    background: var(--navy) !important; padding: clamp(65px,6vw,110px) 1rem !important;
+    border: 6px double var(--gold); overflow: hidden;
+  }
+  .harvest-landscape { position: absolute; inset: 0; display: flex; z-index: -1; }
+  .harvest-landscape img { width: 50%; height: 100%; object-fit: cover; object-position: center 60%; }
+  .harvest-landscape::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg,transparent,rgba(12,24,39,.78) 37%,rgba(12,24,39,.84) 50%,rgba(12,24,39,.78) 63%,transparent);
+  }
+  body[data-harvest] #main-content .rp-hero .rp-scene { display: none !important; }
+  body[data-harvest] #main-content .rp-hero::before,
+  body[data-harvest] #main-content .rp-hero::after,
+  .harvest-medallions i {
+    content: ""; position: absolute; top: 10px; bottom: auto; left: 10px; right: auto;
+    width: clamp(26px,3vw,46px); height: auto; aspect-ratio: 1; border-radius: 50%;
+    background: var(--seal) center / contain no-repeat !important; transform: none; opacity: 1; z-index: 2;
+  }
+  body[data-harvest] #main-content .rp-hero::after { left: auto; right: 10px; }
+  .harvest-medallions { position: absolute; bottom: 12px; display: flex; gap: 8px; left: 50%; transform: translateX(-50%); }
+  .harvest-medallions i { position: static; }
+  body[data-harvest] > main#main-content > section.rp-hero .rp-hero-inner {
+    display: block; padding: 0; margin: 0 auto; min-height: 0; width: fit-content;
+  }
+  body[data-harvest] > main#main-content > section.rp-hero .rp-hero-title {
+    margin: 0 !important; text-align: center; font: bold clamp(2.4rem,4.6vw,5rem)/1.06 Georgia,serif !important;
+    letter-spacing: -.035em; text-shadow: 0 2px 7px #12191c;
+  }
+  body[data-harvest] #hero-title br { display: none; }
+  body[data-harvest] #hero-title span { color: var(--cream) !important; -webkit-text-fill-color: currentColor; }
+  body[data-harvest] #hero-title span:first-child { color: #ffda8c !important; }
+  body[data-harvest] :is(.auth-card,.card,.panel,.table-card,.service-card,.rp-service-card,.stat-card,.summary-card,.content-card,.form-card) {
+    color: var(--ink) !important; background: var(--parchment) !important; min-width: 0;
+    border: 1px solid var(--gold-edge) !important; border-radius: 12px;
+    box-shadow: inset 0 0 0 4px #ffedbd, inset 0 0 0 5px #bd9248, 0 7px 24px #5b381925 !important;
+  }
+  body[data-harvest] :is(.auth-card,.card,.panel,.summary-card) :is(label,.auth-title,.auth-subtitle,.summary-label,.summary-value,p) { color: var(--navy) !important; }
+  body[data-harvest] :is(.auth-card,.card) a:not(.btn,.button) { color: #25385a; text-decoration: underline; }
+  body[data-harvest] main :is(.btn-primary,.primary-button,button[type="submit"],.button) {
+    color: var(--navy) !important; background: var(--gilded) !important; border: 1px solid var(--gold-edge) !important;
+  }
+  body[data-harvest] footer { background: #614019 !important; color: var(--cream) !important; border-block: 6px double var(--gold); }
+  body[data-harvest] footer::after { display: block; content: ""; height: 28px; margin: 12px 0 0; background: url("../images/gold-leaves.webp") center / auto 28px no-repeat; }
+  body[data-harvest] footer :is(p,small,a,strong,h2,h3,div) { color: var(--cream) !important; }
+  body[data-harvest] :focus-visible { outline: 3px solid #2066ab; outline-offset: 3px; }
+  body[data-harvest] :is(.table-wrapper,.table-wrap) { max-width: 100%; overflow-x: auto; }
+  @media (max-width: 1099px) {
+    body[data-harvest]:not(:has(.rp-hero)) { --rail: 0px; }
+    body[data-harvest]:not(:has(.rp-hero))::before,body[data-harvest]:not(:has(.rp-hero))::after { display: none; }
+    body[data-harvest] .harvest-menu { position: relative; display: inline-flex; align-items: center; gap: .45rem; margin: 0; padding: .55rem .8rem; background: var(--navy); color: var(--cream) !important; border-radius: .4rem; cursor: pointer; }
+    .harvest-menu input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .harvest-menu:focus-within { outline: 3px solid #397ac6; outline-offset: 2px; }
+    body[data-harvest] .harvest-menu:not(:has(:checked)) + :is(nav,.rp-nav-links) { display: none !important; }
+    body[data-harvest] .harvest-menu:has(:checked) + :is(nav,.rp-nav-links) { display: flex !important; flex-wrap: wrap; flex-basis: 100% !important; width: 100%; height: auto; }
+  }
+  @media (max-width: 600px) {
+    body[data-harvest] .rp-nav .rp-nav-right { justify-content: flex-end !important; }
+    body[data-harvest] .rp-nav-right > div { font-size: .72rem; padding: 4px; }
+    body[data-harvest] :is(.rp-header-actions,.header-actions,.brand-header-inner) { flex-wrap: wrap; max-width: 100%; }
+    body[data-harvest]:not(:has(.rp-hero)) > main { padding: 16px 12px; }
+    .harvest-landscape::after { background: rgba(10,22,38,.6); }
+  }
+}
+/* Resolve legacy inline rules at the final shared cascade boundary. */
+@media screen {
+  html body[data-harvest] { font-family: Inter, Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+  html body[data-harvest]:not(:has(.rp-hero))::before,
+  html body[data-harvest]:not(:has(.rp-hero))::after { opacity: 1 !important; z-index: -1 !important; transform: none !important; }
+  html body[data-harvest]:not(:has(.rp-hero))::before { background: url("../images/wheat-terraces.webp") center bottom / cover no-repeat !important; }
+  html body[data-harvest]:not(:has(.rp-hero))::after { background: url("../images/harvest-farmers.webp") center bottom / cover no-repeat !important; }
+  html body[data-harvest] .auth-header { background: transparent !important; color: var(--navy) !important; }
+  html body[data-harvest] .auth-header :is(h1,p) { color: var(--navy) !important; }
+  html body[data-harvest] .auth-card :is(.form-label,.form-input,.form-options,.auth-subtitle) { font-size: 1rem; }
+  html body[data-harvest] .auth-card :is(.auth-footer,.auth-security-note,.auth-note,.form-link,.remember-me) { color: #26385b !important; font-size: .875rem; }
+  html body[data-harvest] header { position: relative; }
+  html body[data-harvest] .rp-session-avatar { position: absolute !important; right: 1rem; top: .75rem; }
+  html body[data-harvest] .rp-brand-lockup { padding-inline-end: 4rem; }
+  html body[data-harvest] > main#main-content > section.rp-hero {
+    display: grid !important; min-height: clamp(400px,38vw,650px) !important;
+  }
+  html body[data-harvest] > main#main-content > section.rp-hero .rp-hero-inner { display: block !important; padding: 0 !important; min-height: 0 !important; }
+  html body[data-harvest] #hero-title span { opacity: 1 !important; visibility: visible !important; animation: none !important; transform: none !important; }
+  html body[data-harvest] .rp-services { margin-top: 0 !important; }
+  html body[data-harvest] #main-content .rp-hero .harvest-landscape img { object-position: center bottom; opacity: 1; }
+  html body[data-harvest] .harvest-medallions { bottom: 16px; }
+  html body[data-harvest] .rp-nav-wrap { border-radius: 0 !important; }
+  html body[data-harvest] :is(.auth-card,.card,.panel,.table-card,.service-card,.rp-service-card,.stat-card,.summary-card) { position: relative; }
+  html body[data-harvest] :is(.auth-card,.card,.panel,.table-card)::after {
+    content: ""; position: absolute; inset: 8px; border: 1px solid #ad7d35; border-radius: 4px;
+    clip-path: polygon(0 0,22px 0,22px 1px,1px 1px,1px 22px,0 22px,0 0,100% 0,100% 22px,calc(100% - 1px) 22px,calc(100% - 1px) 1px,calc(100% - 22px) 1px,calc(100% - 22px) 0,100% 0,100% 100%,calc(100% - 22px) 100%,calc(100% - 22px) calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(100% - 22px),100% calc(100% - 22px),100% 100%,0 100%,0 calc(100% - 22px),1px calc(100% - 22px),1px calc(100% - 1px),22px calc(100% - 1px),22px 100%,0 100%);
+    pointer-events: none;
+  }
+  @media(max-width:1099px) {
+    html body[data-harvest]:not(:has(.rp-hero))::before,html body[data-harvest]:not(:has(.rp-hero))::after { display: none !important; }
+    html body[data-harvest] .harvest-menu > input { min-height: 0 !important; width: 100% !important; height: 100% !important; }
+    html body[data-harvest] .brand-header-inner { display: flex; }
+  }
+}
+@media screen {
+  html body[data-harvest]:not(:has(.rp-hero))::before,
+  html body[data-harvest]:not(:has(.rp-hero))::after { height: auto !important; }
+  html body[data-harvest]:not(:has(.rp-hero)) header { padding-inline-end: 5rem !important; }
+  html body[data-harvest] .rp-nav-right > [data-rp-greeting] { display: none !important; }
+  html body[data-harvest] > main#main-content > section.rp-hero { grid-template-columns: 1fr !important; }
+  html body[data-harvest] > main#main-content > section.rp-hero .rp-hero-inner {
+    width: min(800px,100%) !important; max-width: 100% !important; justify-self: center;
+  }
+  html body[data-harvest] #main-content .rp-services { margin-top: 0 !important; transform: none; }
+  html body[data-harvest] .auth-card a:not(.btn),html body[data-harvest] .auth-card .auth-security-note { color: #25385a !important; }
+  html body[data-harvest] :is(.rp-register-button,.header-actions .btn,.rp-header-actions > a,.rp-login-trigger) { background: var(--gilded) !important; color: var(--navy) !important; }
+}
+@media screen and (max-width:1099px) {
+  html body[data-harvest]:not(:has(.rp-hero)) { --rail: 0px !important; }
+  html body[data-harvest] .rp-header-inner { display: flex !important; flex-direction: row; flex-wrap: wrap; }
+  html body[data-harvest] .rp-header-inner .rp-brand { width: 100%; flex: 1 1 100%; }
+  html body[data-harvest] .rp-header-inner .rp-header-actions {
+    display: flex !important; width: 100%; justify-content: flex-start; gap: .5rem; flex-wrap: wrap;
+  }
+  html body[data-harvest] .rp-brand-text { flex: 1; min-width: 0; }
+  html body[data-harvest] .rp-header-inner .rp-header-actions > a { display: inline-flex !important; }
+  html body[data-harvest] .auth-page { display: flex; justify-content: center; }
+  html body[data-harvest] .auth-card { width: min(520px,100%); padding: 24px 18px; }
+}
+@media screen {
+  html body[data-harvest] :is(.brand-inner,.header-inner) { background: transparent !important; max-width: 100%; height: auto; flex-wrap: wrap; }
+  html body[data-harvest] .brand-inner { padding-inline-end: 3rem; }
+  html body[data-harvest] :is(.page-hero,.hero-banner) {
+    width: calc(100% - 2 * var(--rail,0px)); box-sizing: border-box; margin-inline: auto;
+    background: var(--parchment) !important; color: var(--navy) !important;
+    padding: clamp(28px,3vw,48px); border: 1px solid var(--gold-edge);
+  }
+  html body[data-harvest] :is(.page-hero,.hero-banner) :is(h1,p,a,span) { color: var(--navy) !important; -webkit-text-fill-color: currentColor; text-shadow: none; }
+  html body[data-harvest] :is(.page-hero,.hero-banner) .hero-inner { max-width: 100%; }
+  html body[data-harvest] .remember-me-text,
+  html body[data-harvest] .auth-card :is(.security-note,.auth-disclaimer,.text-muted,.form-hint,.secure-text) { color: #354561 !important; }
+  html body[data-harvest] footer::before { display: none !important; }
+}
+
