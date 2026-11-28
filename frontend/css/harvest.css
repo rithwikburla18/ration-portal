@@ -209,4 +209,6 @@
   html body[data-harvest] .auth-card :is(.security-note,.auth-disclaimer,.text-muted,.form-hint,.secure-text) { color: #354561 !important; }
   html body[data-harvest] footer::before { display: none !important; }
 }
-
+@media screen {
+  html body[data-harvest] .auth-card .form-options > span { color: #354561 !important; font-size: .875rem !important; }
+}
