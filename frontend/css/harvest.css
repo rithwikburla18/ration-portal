@@ -212,3 +212,29 @@
 @media screen {
   html body[data-harvest] .auth-card .form-options > span { color: #354561 !important; font-size: .875rem !important; }
 }
+@media screen {
+  html body[data-harvest].rp-indian-theme header { background: linear-gradient(105deg,#e6ac4c,#ffe3a2 48%,#e6aa49) !important; }
+  html body[data-harvest].rp-indian-theme main :is(.card,.panel,.table-card,.auth-card,.summary-card) {
+    background: var(--parchment) !important; color: var(--navy) !important;
+  }
+  html body[data-harvest].rp-indian-theme main :is(.card,.panel,.table-card,.auth-card) :is(h1,h2,h3,p,label,small) { color: var(--navy) !important; }
+  html body[data-harvest].rp-indian-theme main :is(.card,.panel,.table-card,.auth-card) a:not(.btn,.button) { color: #25385a !important; }
+  html body[data-harvest].rp-indian-theme footer { background: #614019 !important; color: var(--cream) !important; }
+  html body[data-harvest] :is(.gov-bar,.gov-strip) select { background: var(--cream) !important; color: var(--navy) !important; }
+}
+/* Important declarations in this layer take precedence over legacy important rules. */
+@layer harvest-priority {
+  @media screen {
+    body[data-harvest] header { background: linear-gradient(105deg,#e6ac4c,#ffe3a2 48%,#e6aa49) !important; color: var(--navy) !important; }
+    body[data-harvest] main :is(.card,.panel,.table-card,.auth-card,.summary-card,.form-card) { background: var(--parchment) !important; color: var(--navy) !important; }
+    body[data-harvest] main :is(.card,.panel,.table-card,.auth-card,.form-card) :is(h1,h2,h3,p,label,small) { color: var(--navy) !important; }
+    body[data-harvest] main :is(.card,.panel,.table-card,.auth-card,.form-card) a:not(.btn,.button) { color: #25385a !important; }
+    body[data-harvest] footer { background: #614019 !important; color: var(--cream) !important; }
+    body[data-harvest] :is(.gov-bar,.gov-strip) select { background: var(--cream) !important; color: var(--navy) !important; }
+  }
+}
+@layer harvest-priority {
+  @media screen {
+    body[data-harvest] main :is(.card,.auth-card,.form-card) label span { color: var(--navy) !important; }
+  }
+}
