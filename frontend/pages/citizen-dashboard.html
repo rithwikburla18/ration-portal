@@ -3307,7 +3307,7 @@
             "click",
             function () {
 
-                ["rationPortalToken","rationPortalUser","rationPortalRole","ration_authenticated","rationPortalRedirect","ration_token","ration_user","ration_role"].forEach(function (key) { localStorage.removeItem(key); }); window.location.replace("login.html");
+                ["rationPortalToken","rationPortalUser","rationPortalRole","ration_authenticated","rationPortalRedirect","ration_token","ration_user","ration_role"].forEach(function (key) { localStorage.removeItem(key); sessionStorage.removeItem(key); }); window.location.replace("login.html");
 
             }
         );

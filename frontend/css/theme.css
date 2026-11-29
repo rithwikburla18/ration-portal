@@ -138,3 +138,159 @@ body[data-page=index] .rp-header-inner {background:var(--gold-surface)!important
 body[data-page=index] .rp-header-actions a:not(.rp-login-menu a),body[data-page=index] .rp-register-button {background:var(--wine-surface)!important;color:var(--cream)!important}
 body[data-page=index] :is(.rp-services-shell,.rp-stats-inner,.rp-notice-inner) {width:min(980px,calc(100% - 28px))!important;margin-inline:auto!important}
 }}
+@layer portal { @media screen {
+  [data-page="citizen-dashboard"] .header-inner { flex-wrap: wrap !important; }
+  [data-page="citizen-dashboard"] .header-right { display: flex !important; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  [data-page="citizen-dashboard"] #logoutButton {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    min-height: 40px; padding: .45rem .9rem; border: 1px solid var(--line-gold);
+    border-radius: .5rem; background: var(--maroon) !important; color: var(--ivory) !important;
+  }
+  [data-page="citizen-dashboard"] .rp-avatar-wrap {position:relative!important;top:auto!important;right:auto!important;margin:.4rem 1rem!important}
+}}
+
+/* Keep page-specific foregrounds legible on the existing gold, ivory and wine surfaces. */
+@layer portal.readability { @media screen {
+.header-actions > .btn.btn-secondary,
+.rp-brand-copy > small,
+.rp-brand-copy > strong,
+[data-page="admin-login"] .admin-container > .admin-footer,
+[data-page="admin-login"] .admin-header-inner > .admin-back,
+[data-page="admin-portal"] .admin-header-right > #adminRoleBadge,
+[data-page="admin-portal"] .admin-panel-header > .admin-panel-title,
+[data-page="admin-portal"] div > .admin-brand-subtitle,
+[data-page="application-status"] .status-search > .status-search-subtitle,
+[data-page="applications"] .applications-empty > p,
+[data-page="applications"] .applications-toolbar-title > p,
+[data-page="apply-ration-card"] .declaration > span,
+[data-page="apply-ration-card"] .application-card-header p,
+[data-page="citizen-dashboard"] .hero-title > .green,
+[data-page="citizen-dashboard"] .hero-title > .orange,
+[data-page="citizen-dashboard"] div > .hero-description,
+[data-page="citizen-dashboard"] div > .section-subtitle,
+[data-page="e-ration-card"] .gov-left > span,
+[data-page="e-ration-card"] .top-tools > span,
+[data-page="forgot-password"] div > .brand-subtitle,
+[data-page="fps-login"] .card > h1,
+[data-page="fps-login"] .card > p,
+[data-page="fps-login"] .rp-dealer-auth-options > #rpDealerForgot,
+[data-page="fps-login"] .rp-dealer-remember > small,
+[data-page="fps-login"] div > small,
+[data-page="fps-login"] form > label,
+[data-page="fps-login"] label > span,
+[data-page="fps-login"] span > a,
+[data-page="fps-register"] .card > p,
+[data-page="fps-register"] div > label,
+[data-page="fps-register"] form > label,
+[data-page="fps-register"] header > a,
+[data-page="fps-register"] label > span,
+[data-page="fps-register"] p > small,
+[data-page="grievance"] .grievance-card-header > p,
+[data-page="grievance"] .grievance-declaration > .declaration-text,
+[data-page="grievance"] .side-card > p,
+[data-page="grievance"] li > a,
+[data-page="grievance-status"] .search-card > p,
+[data-page="index"] .rp-dashboard-panel > .rp-dashboard-note,
+[data-page="index"] .rp-dashboard-panel > .rp-section-kicker,
+[data-page="index"] .rp-dashboard-panel > p,
+[data-page="index"] .rp-feature-banner > .rp-section-kicker,
+[data-page="index"] .rp-section-kicker > span,
+[data-page="index"] .rp-stat-card > .rp-stat-growth,
+[data-page="index"] strong > span,
+[data-page="locate-fps"] div > small,
+[data-page="locate-fps"] main > #message,
+[data-page="locate-fps"] main > p,
+[data-page="login"] .form-group > .form-label,
+[data-page="login"] div > label,
+[data-page="login"] div > p,
+[data-page="login"] label > span,
+[data-page="register"] div > .brand-subtitle,
+[data-page="register-password"] div > .brand-subtitle,
+[data-page="reset-password"] div > .brand-subtitle,
+[data-page="search"] header > p,
+[data-page="search"] section > #result,
+[data-page="transparency"] .info-item > p,
+[data-page="transparency"] .intro-card > .last-updated,
+[data-page="transparency"] .intro-card > p,
+[data-page="transparency"] .section-header > p,
+[data-page="transparency"] td > div {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[data-page="admin-portal"] .admin-panel > #adminEmpty,
+[data-page="admin-portal"] section > h2,
+[data-page="citizen-dashboard"] .announcement > .announcement-text,
+[data-page="citizen-dashboard"] .announcement-text > strong,
+[data-page="citizen-dashboard"] .family-box > span,
+[data-page="citizen-dashboard"] .family-box > strong,
+[data-page="citizen-dashboard"] .national-message > span,
+[data-page="citizen-dashboard"] .panel-header > h3,
+[data-page="citizen-dashboard"] .stat > #dashboardApplicationStatus,
+[data-page="citizen-dashboard"] .stat > #dashboardCardStatus,
+[data-page="citizen-dashboard"] .stat > .stat-info,
+[data-page="citizen-dashboard"] .stat > .stat-label,
+[data-page="citizen-dashboard"] div > .brand-government,
+[data-page="citizen-dashboard"] div > .brand-subtitle,
+[data-page="citizen-dashboard"] div > .brand-title,
+[data-page="distribution"] .hero-inner > .breadcrumb,
+[data-page="distribution"] .table-header > h3,
+[data-page="e-ration-card"] .hero-inner > h2,
+[data-page="family"] .hero-inner > .breadcrumb,
+[data-page="family"] .table-header > h3,
+[data-page="grievance"] .form-group > #characterCount,
+[data-page="grievance-dashboard"] .dashboard-stat > #pendingCount,
+[data-page="grievance-dashboard"] .dashboard-stat > #processingCount,
+[data-page="grievance-dashboard"] .dashboard-stat > #resolvedCount,
+[data-page="grievance-dashboard"] .dashboard-stat > #totalCount,
+[data-page="grievance-dashboard"] .dashboard-stat > .stat-label,
+[data-page="grievance-dashboard"] .toolbar-title > h2,
+[data-page="index"] .rp-family-slogan > span,
+[data-page="locate-fps"] .card > h2,
+[data-page="login"] .auth-header > .auth-title,
+[data-page="ration-card"] .hero-inner > .breadcrumb,
+[data-page="ration-card"] div > #rationCardNumber,
+[data-page="ration-card"] div > .status-label,
+[data-page="search"] section > h2,
+[data-page="transparency"] .metric-card > .metric-label {
+  color: var(--ivory) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.harvest-menu {background:var(--maroon)!important;color:var(--ivory)!important}
+[data-page="index"] #hero-title span {text-shadow:0 1px 3px #300610,1px 0 2px #300610,-1px 0 2px #300610!important}
+[data-page="citizen-dashboard"] .stat :is(strong,span,small,div),
+[data-page="citizen-dashboard"] .family-box :is(span,strong),
+[data-page="transparency"] .metric-card :is(strong,span,small),
+[data-page="grievance-dashboard"] .dashboard-stat > *,
+thead th {color:var(--ivory)!important;-webkit-text-fill-color:currentColor!important}
+thead th {background:var(--maroon)!important}
+[data-page="fps-login"] #submitBtn {opacity:1!important}
+[data-page="onorc"] .onorc-hero {background:var(--wine-surface)!important}
+[data-page="onorc"] .onorc-hero :is(h1,p),[data-page="onorc"] .gate-note {color:var(--ivory)!important}
+[data-page="onorc"] :is(.onorc-hero .onorc-badge,.onorc-stat > *,.onorc-card h2) {color:var(--ink)!important}
+[data-page="onorc"] :is(.onorc-field label,.onorc-step,.onorc-card p) {color:var(--ink)!important}
+input:not([type="checkbox"],[type="radio"],[type="button"],[type="submit"],[type="file"]),textarea,select {
+  background-color:var(--ivory)!important;background-image:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;
+}
+input::placeholder,textarea::placeholder {color:#694e4a!important;opacity:1!important;-webkit-text-fill-color:currentColor!important}
+:is([data-page="distribution"],[data-page="e-ration-card"],[data-page="family"],[data-page="ration-card"]) .rp-brand-copy > *,
+[data-page="apply-ration-card"] :is(.application-hero,footer,.section-header) p,
+[data-page="login"] :is(.auth-header,footer) p,
+[data-page="login"] .brand-header-inner .harvest-menu {
+  color: var(--ivory) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[data-page="login"] .auth-card > div:last-child {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-size: 0.875rem !important;
+}
+[data-page="index"] #hero-title {
+  background: var(--wine-surface) !important;
+  border-radius: .35rem;
+  padding: .12em .3em;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+}}
