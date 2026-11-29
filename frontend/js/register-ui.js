@@ -133,7 +133,7 @@
                 border-radius: 8px;
 
                 background: transparent;
-                color: #60758a;
+                color: #715448;
 
                 cursor: pointer;
 
@@ -143,12 +143,12 @@
             }
 
             .rp-password-eye:hover {
-                background: #eef5fb;
-                color: #075b96;
+                background: #fff8e9;
+                color: #8b1522;
             }
 
             .rp-password-eye:focus-visible {
-                outline: 3px solid rgba(8, 113, 201, 0.25);
+                outline: 3px solid rgba(139,21,34, 0.25);
                 outline-offset: 2px;
             }
 
@@ -172,12 +172,12 @@
                 margin: 16px 0 22px;
                 padding: 15px 16px;
 
-                border: 1px solid #d7e4ee;
+                border: 1px solid #fff8e9;
                 border-radius: 12px;
 
-                background: #f7fafc;
+                background: #fff8e9;
 
-                color: #526b82;
+                color: #715448;
                 font-size: 13px;
                 line-height: 1.55;
 
@@ -185,8 +185,8 @@
             }
 
             .rp-declaration:hover {
-                border-color: #b8cedf;
-                background: #f4f9fd;
+                border-color: #dbc291;
+                background: #fff8e9;
             }
 
             .rp-declaration input[type="checkbox"] {
@@ -197,7 +197,7 @@
 
                 margin: 2px 0 0;
 
-                accent-color: #0871c9;
+                accent-color: #8b1522;
 
                 cursor: pointer;
             }
@@ -211,7 +211,7 @@
 
                 margin-bottom: 3px;
 
-                color: #123e66;
+                color: #460c18;
                 font-weight: 800;
             }
 

@@ -58,15 +58,15 @@
         if (document.getElementById("rationApprovalGate")) return;
         const style = document.createElement("style");
         style.id = "rationApprovalGateStyles";
-        style.textContent = "#rationApprovalGate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,22,48,.76);backdrop-filter:blur(7px);font-family:Arial,Helvetica,sans-serif}"+
-            "#rationApprovalGate .gate-card{width:min(560px,100%);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 25px 90px rgba(0,0,0,.32);text-align:center;border:1px solid #dce6f2}"+
+        style.textContent = "#rationApprovalGate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(70,12,24,.76);backdrop-filter:blur(7px);font-family:Arial,Helvetica,sans-serif}"+
+            "#rationApprovalGate .gate-card{width:min(560px,100%);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 25px 90px rgba(0,0,0,.32);text-align:center;border:1px solid #fff8e9}"+
             "#rationApprovalGate .gate-tricolor{height:7px;background:linear-gradient(90deg,#ff9933 0 33.33%,#fff 33.33% 66.66%,#138808 66.66% 100%)}"+
             "#rationApprovalGate .gate-content{padding:34px 30px 30px}"+
             "#rationApprovalGate .gate-icon{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#fff4e8;color:#a95400;font-size:34px;border:1px solid #ffd8b0}"+
-            "#rationApprovalGate h1{margin:0 0 12px;color:#082f65;font-size:clamp(22px,4vw,29px);line-height:1.2}"+
-            "#rationApprovalGate p{margin:0 auto 24px;color:#4d5d72;font-size:16px;line-height:1.65;max-width:440px}"+
-            "#rationApprovalGate .gate-note{display:block;margin-top:9px;color:#64748b;font-size:13px}"+
-            "#rationApprovalGate .gate-close{border:0;border-radius:10px;background:linear-gradient(135deg,#0c63c7,#043b82);color:#fff;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 7px 18px rgba(5,73,151,.22)}"+
+            "#rationApprovalGate h1{margin:0 0 12px;color:#460c18;font-size:clamp(22px,4vw,29px);line-height:1.2}"+
+            "#rationApprovalGate p{margin:0 auto 24px;color:#715448;font-size:16px;line-height:1.65;max-width:440px}"+
+            "#rationApprovalGate .gate-note{display:block;margin-top:9px;color:#715448;font-size:13px}"+
+            "#rationApprovalGate .gate-close{border:0;border-radius:10px;background:linear-gradient(135deg,#8b1522,#8b1522);color:#fff;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 7px 18px rgba(139,21,34,.22)}"+
             "#rationApprovalGate .gate-close:focus-visible{outline:3px solid #ff9933;outline-offset:3px}";
         document.head.appendChild(style);
         const overlay = document.createElement("div");

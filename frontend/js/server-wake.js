@@ -12,14 +12,14 @@
     banner.id = "rationServerWakeBanner";
     banner.setAttribute("role", "status");
     banner.setAttribute("aria-live", "polite");
-    banner.style.cssText = "position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;max-width:720px;margin:auto;padding:13px 16px;border:1px solid #d7e3f2;border-left:5px solid #ff9933;border-radius:12px;background:#fff;color:#17365f;box-shadow:0 8px 28px #082c5c22;font:14px/1.5 Arial,sans-serif";
+    banner.style.cssText = "position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;max-width:720px;margin:auto;padding:13px 16px;border:1px solid #fff8e9;border-left:5px solid #ff9933;border-radius:12px;background:#fff;color:#460c18;box-shadow:0 8px 28px #460c1822;font:14px/1.5 Arial,sans-serif";
     var text = document.createElement("span");
     text.textContent = "The server is starting up. This can take a minute on the first visit. The page remains available while it wakes.";
     banner.appendChild(text);
     var retry = document.createElement("button");
     retry.type = "button";
     retry.textContent = "Retry";
-    retry.style.cssText = "margin-left:12px;padding:6px 12px;border:0;border-radius:7px;background:#082c5c;color:white;font-weight:700;cursor:pointer";
+    retry.style.cssText = "margin-left:12px;padding:6px 12px;border:0;border-radius:7px;background:#460c18;color:white;font-weight:700;cursor:pointer";
     retry.addEventListener("click", wake);
     banner.appendChild(retry);
     document.body.appendChild(banner);

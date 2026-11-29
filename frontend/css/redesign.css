@@ -64,8 +64,8 @@ body::before {
    ========================================================= */
 
 ::selection {
-    background: rgba(8, 127, 229, .18);
-    color: #06284a;
+    background: rgba(139,21,34, .18);
+    color: #460c18;
 }
 
 
@@ -108,7 +108,7 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-    color: #8a9aaa;
+    color: #715448;
 }
 
 
@@ -118,7 +118,7 @@ textarea::placeholder {
 
 .table-wrapper {
     scrollbar-width: thin;
-    scrollbar-color: #9db1c3 transparent;
+    scrollbar-color: #dbc291 transparent;
 }
 
 .table-wrapper::-webkit-scrollbar {
@@ -126,16 +126,16 @@ textarea::placeholder {
 }
 
 .table-wrapper::-webkit-scrollbar-track {
-    background: #f1f5f8;
+    background: #fff8e9;
 }
 
 .table-wrapper::-webkit-scrollbar-thumb {
     border-radius: 10px;
-    background: #9db1c3;
+    background: #dbc291;
 }
 
 .table-wrapper::-webkit-scrollbar-thumb:hover {
-    background: #71899e;
+    background: #715448;
 }
 
 
@@ -293,7 +293,7 @@ textarea::placeholder {
         );
 
     box-shadow:
-        0 0 0 1px rgba(6, 40, 74, .04);
+        0 0 0 1px rgba(70,12,24, .04);
 }
 
 
@@ -379,7 +379,7 @@ textarea::placeholder {
         linear-gradient(
             180deg,
             #ff9933 0 33%,
-            #0b4775 33% 66%,
+            #460c18 33% 66%,
             #138808 66%
         );
 }
@@ -465,7 +465,7 @@ textarea::placeholder {
     position: relative;
 
     box-shadow:
-        0 8px 22px rgba(6, 40, 74, .10);
+        0 8px 22px rgba(70,12,24, .10);
 }
 
 .auth-logo::after {
@@ -478,7 +478,7 @@ textarea::placeholder {
     border-radius: 50%;
 
     border:
-        1px dashed rgba(6, 40, 74, .35);
+        1px dashed rgba(70,12,24, .35);
 
     animation:
         chakraRotate 18s linear infinite;
@@ -589,7 +589,7 @@ textarea::placeholder {
 
 html {
     scrollbar-width: thin;
-    scrollbar-color: #7892a8 #eef3f7;
+    scrollbar-color: #715448 #fff8e9;
 }
 
 html::-webkit-scrollbar {
@@ -597,7 +597,7 @@ html::-webkit-scrollbar {
 }
 
 html::-webkit-scrollbar-track {
-    background: #eef3f7;
+    background: #fff8e9;
 }
 
 html::-webkit-scrollbar-thumb {
@@ -606,8 +606,8 @@ html::-webkit-scrollbar-thumb {
     background:
         linear-gradient(
             180deg,
-            #7892a8,
-            #476a84
+            #715448,
+            #8b1522
         );
 }
 

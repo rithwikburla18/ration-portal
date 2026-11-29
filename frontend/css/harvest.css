@@ -1,6 +1,6 @@
 /* Harvest artwork and shared service-page palette */
 :root {
-  --navy: #102447;
+  --navy: #460c18;
   --gold: #edbc55;
   --saffron: #d99030;
   --cream: #fff4d9;
@@ -80,7 +80,7 @@
   .harvest-landscape img { width: 50%; height: 100%; object-fit: cover; object-position: center 60%; }
   .harvest-landscape::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(90deg,transparent,rgba(12,24,39,.78) 37%,rgba(12,24,39,.84) 50%,rgba(12,24,39,.78) 63%,transparent);
+    background: linear-gradient(90deg,transparent,rgba(70,12,24,.78) 37%,rgba(70,12,24,.84) 50%,rgba(70,12,24,.78) 63%,transparent);
   }
   body[data-harvest] #main-content .rp-hero .rp-scene { display: none !important; }
   body[data-harvest] #main-content .rp-hero::before,
@@ -98,7 +98,7 @@
   }
   body[data-harvest] > main#main-content > section.rp-hero .rp-hero-title {
     margin: 0 !important; text-align: center; font: bold clamp(2.4rem,4.6vw,5rem)/1.06 Georgia,serif !important;
-    letter-spacing: -.035em; text-shadow: 0 2px 7px #12191c;
+    letter-spacing: -.035em; text-shadow: 0 2px 7px #460c18;
   }
   body[data-harvest] #hero-title br { display: none; }
   body[data-harvest] #hero-title span { color: var(--cream) !important; -webkit-text-fill-color: currentColor; }
@@ -109,21 +109,21 @@
     box-shadow: inset 0 0 0 4px #ffedbd, inset 0 0 0 5px #bd9248, 0 7px 24px #5b381925 !important;
   }
   body[data-harvest] :is(.auth-card,.card,.panel,.summary-card) :is(label,.auth-title,.auth-subtitle,.summary-label,.summary-value,p) { color: var(--navy) !important; }
-  body[data-harvest] :is(.auth-card,.card) a:not(.btn,.button) { color: #25385a; text-decoration: underline; }
+  body[data-harvest] :is(.auth-card,.card) a:not(.btn,.button) { color: #460c18; text-decoration: underline; }
   body[data-harvest] main :is(.btn-primary,.primary-button,button[type="submit"],.button) {
     color: var(--navy) !important; background: var(--gilded) !important; border: 1px solid var(--gold-edge) !important;
   }
   body[data-harvest] footer { background: #614019 !important; color: var(--cream) !important; border-block: 6px double var(--gold); }
   body[data-harvest] footer::after { display: block; content: ""; height: 28px; margin: 12px 0 0; background: url("../images/gold-leaves.webp") center / auto 28px no-repeat; }
   body[data-harvest] footer :is(p,small,a,strong,h2,h3,div) { color: var(--cream) !important; }
-  body[data-harvest] :focus-visible { outline: 3px solid #2066ab; outline-offset: 3px; }
+  body[data-harvest] :focus-visible { outline: 3px solid #8b1522; outline-offset: 3px; }
   body[data-harvest] :is(.table-wrapper,.table-wrap) { max-width: 100%; overflow-x: auto; }
   @media (max-width: 1099px) {
     body[data-harvest]:not(:has(.rp-hero)) { --rail: 0px; }
     body[data-harvest]:not(:has(.rp-hero))::before,body[data-harvest]:not(:has(.rp-hero))::after { display: none; }
     body[data-harvest] .harvest-menu { position: relative; display: inline-flex; align-items: center; gap: .45rem; margin: 0; padding: .55rem .8rem; background: var(--navy); color: var(--cream) !important; border-radius: .4rem; cursor: pointer; }
     .harvest-menu input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-    .harvest-menu:focus-within { outline: 3px solid #397ac6; outline-offset: 2px; }
+    .harvest-menu:focus-within { outline: 3px solid #8b1522; outline-offset: 2px; }
     body[data-harvest] .harvest-menu:not(:has(:checked)) + :is(nav,.rp-nav-links) { display: none !important; }
     body[data-harvest] .harvest-menu:has(:checked) + :is(nav,.rp-nav-links) { display: flex !important; flex-wrap: wrap; flex-basis: 100% !important; width: 100%; height: auto; }
   }
@@ -132,7 +132,7 @@
     body[data-harvest] .rp-nav-right > div { font-size: .72rem; padding: 4px; }
     body[data-harvest] :is(.rp-header-actions,.header-actions,.brand-header-inner) { flex-wrap: wrap; max-width: 100%; }
     body[data-harvest]:not(:has(.rp-hero)) > main { padding: 16px 12px; }
-    .harvest-landscape::after { background: rgba(10,22,38,.6); }
+    .harvest-landscape::after { background: rgba(70,12,24,.6); }
   }
 }
 /* Resolve legacy inline rules at the final shared cascade boundary. */
@@ -145,7 +145,7 @@
   html body[data-harvest] .auth-header { background: transparent !important; color: var(--navy) !important; }
   html body[data-harvest] .auth-header :is(h1,p) { color: var(--navy) !important; }
   html body[data-harvest] .auth-card :is(.form-label,.form-input,.form-options,.auth-subtitle) { font-size: 1rem; }
-  html body[data-harvest] .auth-card :is(.auth-footer,.auth-security-note,.auth-note,.form-link,.remember-me) { color: #26385b !important; font-size: .875rem; }
+  html body[data-harvest] .auth-card :is(.auth-footer,.auth-security-note,.auth-note,.form-link,.remember-me) { color: #460c18 !important; font-size: .875rem; }
   html body[data-harvest] header { position: relative; }
   html body[data-harvest] .rp-session-avatar { position: absolute !important; right: 1rem; top: .75rem; }
   html body[data-harvest] .rp-brand-lockup { padding-inline-end: 4rem; }
@@ -180,7 +180,7 @@
     width: min(800px,100%) !important; max-width: 100% !important; justify-self: center;
   }
   html body[data-harvest] #main-content .rp-services { margin-top: 0 !important; transform: none; }
-  html body[data-harvest] .auth-card a:not(.btn),html body[data-harvest] .auth-card .auth-security-note { color: #25385a !important; }
+  html body[data-harvest] .auth-card a:not(.btn),html body[data-harvest] .auth-card .auth-security-note { color: #460c18 !important; }
   html body[data-harvest] :is(.rp-register-button,.header-actions .btn,.rp-header-actions > a,.rp-login-trigger) { background: var(--gilded) !important; color: var(--navy) !important; }
 }
 @media screen and (max-width:1099px) {
@@ -206,11 +206,11 @@
   html body[data-harvest] :is(.page-hero,.hero-banner) :is(h1,p,a,span) { color: var(--navy) !important; -webkit-text-fill-color: currentColor; text-shadow: none; }
   html body[data-harvest] :is(.page-hero,.hero-banner) .hero-inner { max-width: 100%; }
   html body[data-harvest] .remember-me-text,
-  html body[data-harvest] .auth-card :is(.security-note,.auth-disclaimer,.text-muted,.form-hint,.secure-text) { color: #354561 !important; }
+  html body[data-harvest] .auth-card :is(.security-note,.auth-disclaimer,.text-muted,.form-hint,.secure-text) { color: #460c18 !important; }
   html body[data-harvest] footer::before { display: none !important; }
 }
 @media screen {
-  html body[data-harvest] .auth-card .form-options > span { color: #354561 !important; font-size: .875rem !important; }
+  html body[data-harvest] .auth-card .form-options > span { color: #460c18 !important; font-size: .875rem !important; }
 }
 @media screen {
   html body[data-harvest].rp-indian-theme header { background: linear-gradient(105deg,#e6ac4c,#ffe3a2 48%,#e6aa49) !important; }
@@ -218,7 +218,7 @@
     background: var(--parchment) !important; color: var(--navy) !important;
   }
   html body[data-harvest].rp-indian-theme main :is(.card,.panel,.table-card,.auth-card) :is(h1,h2,h3,p,label,small) { color: var(--navy) !important; }
-  html body[data-harvest].rp-indian-theme main :is(.card,.panel,.table-card,.auth-card) a:not(.btn,.button) { color: #25385a !important; }
+  html body[data-harvest].rp-indian-theme main :is(.card,.panel,.table-card,.auth-card) a:not(.btn,.button) { color: #460c18 !important; }
   html body[data-harvest].rp-indian-theme footer { background: #614019 !important; color: var(--cream) !important; }
   html body[data-harvest] :is(.gov-bar,.gov-strip) select { background: var(--cream) !important; color: var(--navy) !important; }
 }
@@ -228,7 +228,7 @@
     body[data-harvest] header { background: linear-gradient(105deg,#e6ac4c,#ffe3a2 48%,#e6aa49) !important; color: var(--navy) !important; }
     body[data-harvest] main :is(.card,.panel,.table-card,.auth-card,.summary-card,.form-card) { background: var(--parchment) !important; color: var(--navy) !important; }
     body[data-harvest] main :is(.card,.panel,.table-card,.auth-card,.form-card) :is(h1,h2,h3,p,label,small) { color: var(--navy) !important; }
-    body[data-harvest] main :is(.card,.panel,.table-card,.auth-card,.form-card) a:not(.btn,.button) { color: #25385a !important; }
+    body[data-harvest] main :is(.card,.panel,.table-card,.auth-card,.form-card) a:not(.btn,.button) { color: #460c18 !important; }
     body[data-harvest] footer { background: #614019 !important; color: var(--cream) !important; }
     body[data-harvest] :is(.gov-bar,.gov-strip) select { background: var(--cream) !important; color: var(--navy) !important; }
   }

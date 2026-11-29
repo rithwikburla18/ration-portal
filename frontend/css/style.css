@@ -4,12 +4,12 @@ PREMIUM INDIAN GOVERNMENT-STYLE DESIGN SYSTEM
 ========================================================= */
 
 :root {
-    --navy: #06284a;
-    --navy-dark: #041d38;
-    --navy-light: #0b4775;
+    --navy: #460c18;
+    --navy-dark: #460c18;
+    --navy-light: #460c18;
 
-    --blue: #087fe5;
-    --blue-dark: #0567b8;
+    --blue: #8b1522;
+    --blue-dark: #8b1522;
 
     --saffron: #f58220;
     --saffron-light: #ff9933;
@@ -18,24 +18,24 @@ PREMIUM INDIAN GOVERNMENT-STYLE DESIGN SYSTEM
     --green-light: #1b9c45;
 
     --white: #ffffff;
-    --background: #f3f7fb;
+    --background: #fff8e9;
     --surface: #ffffff;
-    --surface-soft: #f7fafc;
+    --surface-soft: #fff8e9;
 
-    --text: #102f4c;
-    --text-dark: #062d56;
-    --muted: #60758b;
+    --text: #460c18;
+    --text-dark: #460c18;
+    --muted: #715448;
 
-    --border: #dce6ef;
-    --border-light: #e9eff4;
+    --border: #fff8e9;
+    --border-light: #fff8e9;
 
     --success: #16803c;
     --danger: #c62828;
     --warning: #d97706;
 
-    --shadow-sm: 0 5px 18px rgba(6, 40, 74, .07);
-    --shadow: 0 12px 35px rgba(6, 40, 74, .10);
-    --shadow-lg: 0 22px 60px rgba(6, 40, 74, .16);
+    --shadow-sm: 0 5px 18px rgba(70,12,24, .07);
+    --shadow: 0 12px 35px rgba(70,12,24, .10);
+    --shadow-lg: 0 22px 60px rgba(70,12,24, .16);
 
     --radius-sm: 8px;
     --radius: 14px;
@@ -59,7 +59,7 @@ html {
 body {
     margin: 0;
     padding: 0;
-    background: linear-gradient(180deg, #f7fafc 0%, #eef4f8 100%);
+    background: linear-gradient(180deg, #fff8e9 0%, #fff8e9 100%);
     color: var(--text);
     font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
     line-height: 1.6;
@@ -108,12 +108,12 @@ ACCESSIBILITY
 ========================================================= */
 
 :focus-visible {
-    outline: 3px solid rgba(8, 127, 229, .35);
+    outline: 3px solid rgba(139,21,34, .35);
     outline-offset: 3px;
 }
 
 ::selection {
-    background: rgba(8, 127, 229, .18);
+    background: rgba(139,21,34, .18);
     color: var(--navy);
 }
 
@@ -137,7 +137,7 @@ GOVERNMENT TOP BAR
     align-items: center;
     justify-content: space-between;
     color: #ffffff;
-    background: linear-gradient(90deg, #041d38, #073c67, #041d38);
+    background: linear-gradient(90deg, #460c18, #460c18, #460c18);
     font-size: 13px;
 }
 
@@ -169,7 +169,7 @@ BRAND HEADER
     z-index: 100;
     min-height: 84px;
     background: rgba(255,255,255,.98);
-    border-bottom: 1px solid rgba(6,40,74,.08);
+    border-bottom: 1px solid rgba(70,12,24,.08);
     box-shadow: 0 4px 20px rgba(0,0,0,.05);
 }
 
@@ -199,8 +199,8 @@ BRAND HEADER
     flex-shrink: 0;
     border: 3px solid var(--navy);
     color: var(--navy);
-    background: radial-gradient(circle, rgba(6,40,74,.06), #ffffff);
-    box-shadow: inset 0 0 0 5px rgba(6,40,74,.04);
+    background: radial-gradient(circle, rgba(70,12,24,.06), #ffffff);
+    box-shadow: inset 0 0 0 5px rgba(70,12,24,.04);
 }
 
 .brand-title {
@@ -213,7 +213,7 @@ BRAND HEADER
 
 .brand-subtitle {
     margin: 2px 0 0;
-    color: #45657f;
+    color: #8b1522;
     font-size: 12px;
     font-weight: 600;
 }
@@ -237,7 +237,7 @@ NAVIGATION
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #103a5f;
+    color: #460c18;
     font-size: 13px;
     font-weight: 650;
     transition: color .2s ease, background .2s ease;
@@ -292,22 +292,22 @@ HEADER ACTIONS
 
 .btn-primary {
     color: #ffffff;
-    background: linear-gradient(135deg, #0789ef, #086bc4);
-    box-shadow: 0 8px 20px rgba(8,111,203,.18);
+    background: linear-gradient(135deg, #8b1522, #8b1522);
+    box-shadow: 0 8px 20px rgba(139,21,34,.18);
 }
 
 .btn-primary:hover {
-    box-shadow: 0 11px 26px rgba(8,111,203,.25);
+    box-shadow: 0 11px 26px rgba(139,21,34,.25);
 }
 
 .btn-secondary {
     color: var(--navy);
     background: #ffffff;
-    border-color: #b9ccdc;
+    border-color: #dbc291;
 }
 
 .btn-secondary:hover {
-    background: #f3f8fc;
+    background: #fff8e9;
 }
 
 .btn-success {
@@ -359,7 +359,7 @@ PAGE HERO
     padding: 55px 0;
     overflow: hidden;
     color: #ffffff;
-    background: linear-gradient(120deg, #06284a, #0b4775);
+    background: linear-gradient(120deg, #460c18, #460c18);
 }
 
 .page-hero::before {
@@ -464,7 +464,7 @@ SERVICE GRID
 
 .service-card:hover {
     transform: translateY(-4px);
-    border-color: #c8dceb;
+    border-color: #fff8e9;
     box-shadow: var(--shadow);
 }
 
@@ -477,7 +477,7 @@ SERVICE GRID
     place-items: center;
     color: #ffffff;
     background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-    box-shadow: 0 8px 18px rgba(8,127,229,.18);
+    box-shadow: 0 8px 18px rgba(139,21,34,.18);
 }
 
 .service-card h3 {
@@ -567,7 +567,7 @@ FORM SYSTEM
     width: 100%;
     min-height: 46px;
     padding: 10px 13px;
-    border: 1px solid #cfdce7;
+    border: 1px solid #fff8e9;
     border-radius: 9px;
     outline: none;
     color: var(--text);
@@ -585,7 +585,7 @@ FORM SYSTEM
 .form-group select:focus,
 .form-group textarea:focus {
     border-color: var(--blue);
-    box-shadow: 0 0 0 4px rgba(8,127,229,.10);
+    box-shadow: 0 0 0 4px rgba(139,21,34,.10);
 }
 
 .form-help {
@@ -636,9 +636,9 @@ ALERTS
 }
 
 .alert-info {
-    color: #07547d;
-    background: #edf8ff;
-    border: 1px solid #bcdff2;
+    color: #8b1522;
+    background: #fff8e9;
+    border: 1px solid #fff8e9;
 }
 
 /* =========================================================
@@ -661,7 +661,7 @@ table {
 }
 
 thead {
-    background: linear-gradient(90deg, #06284a, #0b4775);
+    background: linear-gradient(90deg, #460c18, #460c18);
     color: #ffffff;
 }
 
@@ -675,13 +675,13 @@ th {
 
 td {
     padding: 14px 16px;
-    color: #3f5d75;
+    color: #460c18;
     font-size: 13px;
-    border-bottom: 1px solid #edf1f4;
+    border-bottom: 1px solid #fff8e9;
 }
 
 tbody tr:hover {
-    background: #f7fafc;
+    background: #fff8e9;
 }
 
 tbody tr:last-child td {
@@ -719,8 +719,8 @@ STATUS BADGES
 
 .status-processing,
 .status-in-progress {
-    color: #07547d;
-    background: #e8f6ff;
+    color: #8b1522;
+    background: #fff8e9;
 }
 
 .status-rejected,
@@ -746,7 +746,7 @@ TIMELINE
     top: 4px;
     bottom: 4px;
     width: 2px;
-    background: #d9e5ee;
+    background: #fff8e9;
 }
 
 .timeline-item {
@@ -811,14 +811,14 @@ SEARCH PANEL
 .search-input {
     min-height: 47px;
     padding: 10px 15px;
-    border: 1px solid #cfdce7;
+    border: 1px solid #fff8e9;
     border-radius: 9px;
     outline: none;
 }
 
 .search-input:focus {
     border-color: var(--blue);
-    box-shadow: 0 0 0 4px rgba(8,127,229,.10);
+    box-shadow: 0 0 0 4px rgba(139,21,34,.10);
 }
 
 /* =========================================================
@@ -830,7 +830,7 @@ LOGIN / AUTHENTICATION
     display: grid;
     place-items: center;
     padding: 45px 20px;
-    background: radial-gradient(circle at 15% 15%, rgba(245,130,32,.10), transparent 28%), radial-gradient(circle at 85% 85%, rgba(19,136,8,.10), transparent 28%), #f2f7fb;
+    background: radial-gradient(circle at 15% 15%, rgba(245,130,32,.10), transparent 28%), radial-gradient(circle at 85% 85%, rgba(19,136,8,.10), transparent 28%), #fff8e9;
 }
 
 .auth-card {
@@ -952,7 +952,7 @@ PROFILE / USER MENU
 
 .profile-dropdown a:hover,
 .profile-dropdown button:hover {
-    background: #f2f7fb;
+    background: #fff8e9;
 }
 
 /* =========================================================
@@ -962,7 +962,7 @@ FOOTER
 .site-footer {
     padding: 32px 5%;
     color: #ffffff;
-    background: linear-gradient(90deg, #041f3b, #06365d, #041f3b);
+    background: linear-gradient(90deg, #460c18, #460c18, #460c18);
 }
 
 .footer-grid {
@@ -1037,7 +1037,7 @@ NOTIFICATION
     padding: 15px 18px;
     border-radius: 12px;
     color: #ffffff;
-    background: linear-gradient(135deg, #06284a, #0b4775);
+    background: linear-gradient(135deg, #460c18, #460c18);
     box-shadow: var(--shadow-lg);
     font-size: 13px;
     font-weight: 600;
@@ -1117,9 +1117,9 @@ EMPTY STATE
 .empty-state {
     padding: 45px 25px;
     text-align: center;
-    border: 1px dashed #cbd9e4;
+    border: 1px dashed #fff8e9;
     border-radius: var(--radius);
-    background: #fafcfd;
+    background: #fff8e9;
 }
 
 .empty-state-icon {
@@ -1130,7 +1130,7 @@ EMPTY STATE
     display: grid;
     place-items: center;
     color: var(--blue);
-    background: #eaf5ff;
+    background: #fff8e9;
     font-size: 22px;
 }
 
@@ -1373,7 +1373,7 @@ REDUCED MOTION
     border: 0;
     background: transparent;
 
-    color: #60758a;
+    color: #715448;
     cursor: pointer;
 
     border-radius: 8px;
@@ -1382,12 +1382,12 @@ REDUCED MOTION
 }
 
 .password-toggle:hover {
-    color: #0871c9;
-    background: #f1f7fb;
+    color: #8b1522;
+    background: #fff8e9;
 }
 
 .password-toggle:focus-visible {
-    outline: 3px solid rgba(8, 113, 201, 0.25);
+    outline: 3px solid rgba(139,21,34, 0.25);
     outline-offset: 2px;
 }
 

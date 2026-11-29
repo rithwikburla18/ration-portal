@@ -5,8 +5,8 @@
  */
 
 :root {
-    --rp-patriotic-navy: #092744;
-    --rp-patriotic-blue: #15508b;
+    --rp-patriotic-navy: #460c18;
+    --rp-patriotic-blue: #8b1522;
     --rp-patriotic-saffron: #ed8421;
     --rp-patriotic-green: #187735;
     --rp-patriotic-gold: #c89a43;
@@ -36,7 +36,7 @@ body {
             #fffdf8 0%,
             #f5f7f3 100%
         ) !important;
-    color: #263b4b;
+    color: #460c18;
 }
 
 /* National tricolour accent */
@@ -56,9 +56,9 @@ body::before {
 .admin-top-line {
     background: linear-gradient(
         90deg,
-        #071d32,
-        #123e60,
-        #071d32
+        #460c18,
+        #460c18,
+        #460c18
     ) !important;
 }
 
@@ -151,11 +151,11 @@ h3,
 .rp-search-button {
     background: linear-gradient(
         135deg,
-        #124a7a,
-        #15508b
+        #8b1522,
+        #8b1522
     ) !important;
     border-color: rgba(237, 132, 33, .55) !important;
-    box-shadow: 0 8px 20px rgba(9, 39, 68, .17) !important;
+    box-shadow: 0 8px 20px rgba(70,12,24, .17) !important;
 }
 
 .btn-primary:hover,
@@ -168,8 +168,8 @@ h3,
 .rp-search-button:hover {
     background: linear-gradient(
         135deg,
-        #0b365d,
-        #124a7a
+        #460c18,
+        #8b1522
     ) !important;
 }
 
@@ -179,7 +179,7 @@ h3,
 .onorc-secondary,
 .grievance-cancel {
     border-color: #d5c29f !important;
-    color: #123e60 !important;
+    color: #460c18 !important;
     background: #fffdf7 !important;
 }
 
@@ -194,7 +194,7 @@ textarea:focus,
 .form-control:focus,
 .search-input:focus {
     border-color: var(--rp-patriotic-blue) !important;
-    box-shadow: 0 0 0 4px rgba(21, 80, 139, .11) !important;
+    box-shadow: 0 0 0 4px rgba(139,21,34, .11) !important;
 }
 
 /* Inner page hero banners */
@@ -220,8 +220,8 @@ textarea:focus,
         ),
         linear-gradient(
             125deg,
-            #092744,
-            #15508b
+            #460c18,
+            #8b1522
         ) !important;
 
     border-bottom: 4px solid transparent !important;
@@ -255,16 +255,16 @@ textarea:focus,
     background:
         linear-gradient(
             90deg,
-            rgba(5, 25, 43, .20),
-            rgba(5, 25, 43, .04) 55%,
-            rgba(5, 25, 43, .12)
+            rgba(70,12,24, .20),
+            rgba(70,12,24, .04) 55%,
+            rgba(70,12,24, .12)
         ),
         url("../assets/images/patriotic-hero.png")
             center center / cover no-repeat !important;
 
     box-shadow:
         inset 0 -60px 80px rgba(14, 36, 29, .13),
-        0 14px 36px rgba(8, 38, 66, .12) !important;
+        0 14px 36px rgba(70,12,24, .12) !important;
 }
 
 /* Gentle overlay; the supplied artwork remains visible */
@@ -318,7 +318,7 @@ textarea:focus,
     border-radius: 24px !important;
 
     background: rgba(255, 253, 248, .92) !important;
-    box-shadow: 0 22px 60px rgba(6, 27, 49, .22) !important;
+    box-shadow: 0 22px 60px rgba(70,12,24, .22) !important;
 
     -webkit-backdrop-filter: blur(7px) !important;
     backdrop-filter: blur(7px) !important;
@@ -326,7 +326,7 @@ textarea:focus,
 
 /* Homepage headline colours */
 .rp-hero-kicker {
-    color: #15508b !important;
+    color: #8b1522 !important;
 }
 
 .rp-hero .rp-hero-title {
@@ -342,7 +342,7 @@ textarea:focus,
 }
 
 .rp-title-blue {
-    color: #15508b !important;
+    color: #8b1522 !important;
 }
 
 .rp-title-green {
@@ -351,7 +351,7 @@ textarea:focus,
 
 .rp-hero .rp-hero-subtitle,
 .rp-hero .rp-hero-tagline {
-    color: #28465c !important;
+    color: #460c18 !important;
     text-shadow: none !important;
 }
 
@@ -366,7 +366,7 @@ textarea:focus,
 .rp-hero-chip {
     border: 1px solid rgba(200, 154, 67, .38) !important;
     background: rgba(255, 255, 255, .91) !important;
-    color: #21425a !important;
+    color: #460c18 !important;
 }
 
 /* Services panel */
@@ -384,8 +384,8 @@ footer,
 .site-footer {
     background: linear-gradient(
         110deg,
-        #071d32,
-        #103b5e
+        #460c18,
+        #460c18
     ) !important;
 
     border-top: 4px solid transparent !important;
