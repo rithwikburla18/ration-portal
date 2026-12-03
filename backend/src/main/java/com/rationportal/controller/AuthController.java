@@ -4,6 +4,7 @@ import com.rationportal.model.User;
 import com.rationportal.repository.UserRepository;
 import com.rationportal.repository.FpsDealerApplicationRepository;
 import com.rationportal.service.MailService;
+import com.rationportal.security.AdminTotp;
 import com.rationportal.security.JwtService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -29,6 +30,7 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final MailService mailService;
     private final FpsDealerApplicationRepository dealerApplications;
+    private final AdminTotp adminTotp;
 
     private static final Pattern EMAIL_PATTERN =
             Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
@@ -39,7 +41,8 @@ public class AuthController {
             JwtService jwtService,
             AuthenticationManager authenticationManager,
             MailService mailService,
-            FpsDealerApplicationRepository dealerApplications
+            FpsDealerApplicationRepository dealerApplications,
+            AdminTotp adminTotp
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
@@ -47,6 +50,7 @@ public class AuthController {
         this.authenticationManager = authenticationManager;
         this.mailService = mailService;
         this.dealerApplications = dealerApplications;
+        this.adminTotp = adminTotp;
     }
 
     @PostMapping("/check-email")
@@ -229,26 +233,12 @@ public class AuthController {
                     Map.of("message", "Please enter a valid email address and password."));
         }
         User existingUser = userRepository.findByEmail(email).orElse(null);
-        if (existingUser != null) {
-            String role = existingUser.getRole() == null ? "" : existingUser.getRole().trim().toUpperCase(java.util.Locale.ROOT);
-            String status = existingUser.getStatus() == null ? "" : existingUser.getStatus().trim().toUpperCase(java.util.Locale.ROOT);
-            if ("FPS_DEALER".equals(portal) && !"FPS_DEALER".equals(role))
-                return ResponseEntity.status(403).body(Map.of("message", "This account is not registered as a ration-shop dealer."));
-            if ("FPS_DEALER".equals(role) && !"FPS_DEALER".equals(portal))
-                return ResponseEntity.status(403).body(Map.of("message", "Please use the separate Ration Shop Login page."));
-            if ("FPS_DEALER".equals(role) && "PENDING".equals(status))
-                return ResponseEntity.status(403).body(Map.of("code","DEALER_PENDING","message", "Your application is pending. Please get approval from the admin first and then try again."));
-            if ("FPS_DEALER".equals(role) && "REJECTED".equals(status)) {
-                String reason = dealerApplications.findByEmailIgnoreCase(email).map(a -> a.getRejectionReason()).orElse("");
-                return ResponseEntity.status(403).body(Map.of("code","DEALER_REJECTED","message", reason == null || reason.isBlank() ? "Your ration-shop dealer application was rejected. Contact the administrator for details." : "Your dealer application was rejected: " + reason));
-            }
-            if ("FPS_DEALER".equals(role) && !"ACTIVE".equals(status))
-                return ResponseEntity.status(403).body(Map.of("message","Your dealer account is not active. Please contact the administrator."));
-        } else if ("FPS_DEALER".equals(portal)) {
-            return ResponseEntity.status(401).body(Map.of("code","DEALER_ACCOUNT_NOT_FOUND","message","No ration-shop dealer account was found for this email."));
-        }
-
         try {
+            if (existingUser != null && "FPS_DEALER".equalsIgnoreCase(existingUser.getRole())
+                    && !"ACTIVE".equalsIgnoreCase(existingUser.getStatus())
+                    && passwordEncoder.matches(password, existingUser.getPasswordHash())) {
+                return dealerStatus(existingUser);
+            }
 
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
@@ -261,6 +251,29 @@ public class AuthController {
                     userRepository
                             .findByEmail(email)
                             .orElseThrow();
+
+            boolean dealer = "FPS_DEALER".equalsIgnoreCase(user.getRole());
+            if (dealer && !"FPS_DEALER".equals(portal)) {
+                return ResponseEntity.status(403).body(Map.of("message", "Please use the separate Ration Shop Login page."));
+            }
+            if (!dealer && "FPS_DEALER".equals(portal)) {
+                return ResponseEntity.status(403).body(Map.of("message", "This account is not registered as a ration-shop dealer."));
+            }
+
+            if ("ADMIN".equalsIgnoreCase(user.getRole()) && adminTotp.enabled()) {
+                String code = requestValue(request, "totp", "").trim();
+                if (!adminTotp.verify(user.getEmail(), code)) {
+                    return ResponseEntity.status(401).body(Map.of(
+                            "code", "ADMIN_MFA_REQUIRED",
+                            "message", "Enter a current six-digit code from your authenticator app."
+                    ));
+                }
+            }
+
+            String previousHash = user.getPasswordHash();
+            if (previousHash != null && passwordEncoder.upgradeEncoding(previousHash)) {
+                userRepository.upgradePasswordHash(user.getEmail(), previousHash, passwordEncoder.encode(password));
+            }
 
             String token =
                     jwtService.generateToken(
@@ -283,10 +296,8 @@ public class AuthController {
 
             } catch (Exception mailException) {
 
-                System.err.println(
-                        "LOGIN NOTIFICATION WARNING: "
-                                + mailException.getMessage()
-                );
+                System.err.println("LOGIN_NOTIFICATION_FAILED errorType="
+                        + mailException.getClass().getSimpleName());
             }
 
             return ResponseEntity.ok(
@@ -308,6 +319,23 @@ public class AuthController {
                             )
                     );
         }
+    }
+
+    private ResponseEntity<?> dealerStatus(User user) {
+        if ("PENDING".equalsIgnoreCase(user.getStatus())) {
+            return ResponseEntity.status(403).body(Map.of("code", "DEALER_PENDING", "message",
+                    "Your application is pending administrator approval."));
+        }
+        if ("REJECTED".equalsIgnoreCase(user.getStatus())) {
+            String reason = dealerApplications.findByEmailIgnoreCase(user.getEmail())
+                    .map(application -> application.getRejectionReason()).orElse("");
+            String message = reason.isBlank()
+                    ? "Your ration-shop dealer application was rejected. Contact the administrator for details."
+                    : "Your dealer application was rejected: " + reason;
+            return ResponseEntity.status(403).body(Map.of("code", "DEALER_REJECTED", "message", message));
+        }
+        return ResponseEntity.status(403).body(Map.of("message",
+                "Your dealer account is not active. Please contact the administrator."));
     }
 
     @GetMapping("/me")

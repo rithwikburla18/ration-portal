@@ -58,10 +58,10 @@ public class AdminBootstrap implements CommandLineRunner {
                     && "ADMIN".equalsIgnoreCase(user.getRole())) {
                 user.setRole("CITIZEN");
                 userRepository.save(user);
-                System.out.println("ADMIN SECURITY: Demoted unauthorized ADMIN account: " + user.getEmail());
+                System.out.println("ADMIN SECURITY: Demoted an unauthorized administrator account.");
             }
         }
 
-        System.out.println("ADMIN BOOTSTRAP SUCCESS: " + normalizedAdminEmail + " is the only authorized ADMIN.");
+        System.out.println("ADMIN BOOTSTRAP SUCCESS: Configured administrator account reconciled.");
     }
 }

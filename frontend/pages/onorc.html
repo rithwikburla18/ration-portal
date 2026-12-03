@@ -42,6 +42,9 @@
 <link rel="stylesheet" href="../css/ration-theme.css?v=20261016">
 <script defer src="../js/pwa.js?v=20261016"></script>
 <script defer src="../js/server-wake.js?v=20261016"></script>
+<link rel="stylesheet" href="../css/portal-controls.css?v=20261202">
+<link rel="stylesheet" href="../css/portal-v2.css?v=20261202">
+<link rel="stylesheet" href="../css/loaders.css?v=20261202">
 <link rel="stylesheet" href="../css/theme.css?v=20261129">
 </head>
 <body data-page="onorc" data-harvest class="rp-indian-theme">
@@ -71,7 +74,12 @@
 <div class="onorc-card">
 <h2>Check Portability</h2>
 
-<form id="onorcForm">
+<aside id="portabilityEligibility" class="onorc-info" role="status">
+  <span id="portabilityEligibilityText">Checking whether your ration card is active…</span>
+  <a id="portabilityApplicationLink" href="applications.html" hidden>View your applications</a>
+  <button id="retryPortabilityEligibility" type="button" class="onorc-btn onorc-secondary" hidden>Retry</button>
+</aside>
+<form id="onorcForm" aria-describedby="portabilityEligibility">
 
 <div class="onorc-field">
 <label for="rationCardNumber">Ration Card Number *</label>
@@ -107,7 +115,7 @@
 </div>
 
 <div class="onorc-actions">
-<button class="onorc-btn onorc-primary" type="submit">Check ONORC Portability</button>
+<button id="submitPortability" class="onorc-btn onorc-primary" type="submit" disabled>Check ONORC Portability</button>
 <button class="onorc-btn onorc-secondary" type="reset">Clear</button>
 </div>
 
@@ -168,17 +176,47 @@ The authorised ePoS process retrieves entitlement information and completes the 
 (function(){
 "use strict";
 var form=document.getElementById("onorcForm"), result=document.getElementById("onorcResult");
-if(!form)return;
+if (!form) return;
+const eligibility = document.getElementById("portabilityEligibility");
+const eligibilityText = document.getElementById("portabilityEligibilityText");
+const applicationsLink = document.getElementById("portabilityApplicationLink");
+const retryEligibility = document.getElementById("retryPortabilityEligibility");
+const submitButton = document.getElementById("submitPortability");
+const apiBase = window.RATION_API_BASE.replace(/\/$/, "");
+
+async function checkEligibility() {
+    retryEligibility.hidden = true;
+    eligibilityText.textContent = "Checking whether your ration card is active…";
+    try {
+        const response = await window.rationAuth.authenticatedFetch(apiBase + "/ration-cards/my");
+        if (response.status === 404) {
+            eligibilityText.textContent = "You can browse this page while you wait. An active ration card is required to request portability.";
+            applicationsLink.hidden = false;
+            return;
+        }
+        if (!response.ok) throw new Error("Eligibility check failed");
+        eligibility.hidden = true;
+        submitButton.disabled = false;
+    } catch (_) {
+        eligibilityText.textContent = "We could not check your ration card status. Please try again.";
+        retryEligibility.hidden = false;
+    }
+}
+
+retryEligibility.addEventListener("click", checkEligibility);
+checkEligibility();
 form.addEventListener("submit",async function(event){
  event.preventDefault();
+ if (submitButton.disabled) return;
  var card=document.getElementById("rationCardNumber").value.trim();
  var homeState=document.getElementById("homeState").value;
  var homeDistrict=document.getElementById("homeDistrict").value;
  var destinationState=document.getElementById("destinationState").value;
  var destinationDistrict=document.getElementById("destinationDistrict").value;
  if(!card||!destinationState||!destinationDistrict){result.textContent="Please complete the ration card and destination details.";result.classList.add("show");return;}
+ submitButton.disabled = true;
  try{
-  var response=await window.rationAuth.authenticatedFetch("https://ration-portal-backend.onrender.com/api/onorc/portability",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({rationCardNumber:card,homeState:homeState,homeDistrict:homeDistrict,destinationState:destinationState,destinationDistrict:destinationDistrict})});
+  var response=await window.rationAuth.authenticatedFetch(apiBase + "/onorc/portability",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({rationCardNumber:card,homeState:homeState,homeDistrict:homeDistrict,destinationState:destinationState,destinationDistrict:destinationDistrict})});
   var data={}; try{data=await response.json();}catch(_){ }
   if(!response.ok){throw new Error(data.message||"Unable to create ONORC portability request.");}
   result.replaceChildren();
@@ -194,7 +232,11 @@ form.addEventListener("submit",async function(event){
   result.appendChild(document.createTextNode("Destination: " + destinationState + " - " + destinationDistrict));
   result.classList.add("show");
  }catch(e){result.textContent=e.message||"Unable to submit ONORC request.";result.classList.add("show");}
+ finally { submitButton.disabled = false; }
 });
 })();
-</script></body>
+</script><script defer src="../js/portal-controls.js?v=20261202"></script>
+<script defer src="../js/portal-v2.js?v=20261202"></script>
+<script defer src="../js/loaders.js?v=20261202"></script>
+</body>
 </html>

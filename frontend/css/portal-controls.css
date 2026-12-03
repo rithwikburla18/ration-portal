@@ -1,0 +1,87 @@
+@layer portalControls {
+  @media screen {
+    input[type="checkbox"].rp-checkbox {
+      appearance: none !important;
+      display: inline-grid !important;
+      place-content: center;
+      position: static !important;
+      width: 24px !important;
+      min-width: 24px !important;
+      height: 24px !important;
+      min-height: 24px !important;
+      margin: 0 .6rem 0 0 !important;
+      padding: 0 !important;
+      opacity: 1 !important;
+      border: 2px solid #617189 !important;
+      border-radius: 4px !important;
+      background: #fff !important;
+      box-shadow: none !important;
+      vertical-align: middle;
+      flex: none;
+      cursor: pointer;
+    }
+    input.rp-checkbox:checked { background: #0674e7 !important; border-color: #0674e7 !important; }
+    input.rp-checkbox:checked::before {
+      content: "";
+      width: 11px;
+      height: 6px;
+      border: solid white;
+      border-width: 0 0 3px 3px;
+      transform: translateY(-1px) rotate(-45deg);
+    }
+    input.rp-checkbox:focus-visible, .rp-eye:focus-visible, .rp-menu-toggle:focus-visible {
+      outline: 3px solid #cf8300 !important;
+      outline-offset: 3px;
+    }
+    input.rp-checkbox:disabled { opacity: .55 !important; cursor: default; }
+    label:has(input.rp-checkbox) { cursor: pointer; }
+    input.rp-checkbox + :is(.declaration-box,.switch-slider,.checkmark) { display: none !important; }
+    select, select :is(option,optgroup) {
+      color: #311518 !important;
+      -webkit-text-fill-color: currentColor !important;
+      background-color: #fffbf2 !important;
+    }
+    select { appearance: auto !important; }
+    .rp-eye-field { position: relative; display: block; }
+    .rp-eye-field > input { padding-inline-end: 56px !important; min-height: 48px !important; }
+    button.rp-eye {
+      position: absolute !important;
+      inset: 50% 4px auto auto !important;
+      transform: translateY(-50%) !important;
+      display: grid !important;
+      place-items: center;
+      width: 44px !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      color: #581321 !important;
+      background: #fff4de !important;
+      border: 1px solid #ba8c54 !important;
+      border-radius: 8px !important;
+    }
+    button.rp-eye svg { display: block !important; width: 28px !important; height: 28px !important; }
+    .rp-eye-slash[hidden] { display: none; }
+    [data-page="index"] #hero-title { background: none !important; }
+    [data-page="index"] #hero-title span {
+      white-space: normal !important;
+      text-shadow: 0 1px 4px #240510, 0 0 13px #240510, 0 0 24px #240510 !important;
+    }
+    body[data-page="index"] #main-content > .rp-hero {
+      background-image: radial-gradient(ellipse at center, #2b0614c4, transparent 61%), url("../images/theme/hero.webp") !important;
+    }
+    :is([data-page="index"],[data-page$="dashboard"]) > :is(.tri,.flag,.rp-tricolour-band,.rp-ornament-band,.tricolour-top,.tricolour-line) {
+      display: none !important;
+    }
+    .rp-menu-toggle { display: none !important; }
+    @media (max-width: 760px) {
+      .rp-menu-toggle { display: inline-flex !important; align-items: center; gap: .5rem; min-height: 44px; }
+      .rp-menu-toggle[aria-expanded="false"] + .rp-menu-panel { display: none !important; }
+      .rp-menu-toggle[aria-expanded="true"] + .rp-menu-panel { display: flex !important; flex-wrap: wrap; flex-basis: 100%; }
+    }
+  }
+  @media (forced-colors: active) {
+    input.rp-checkbox { appearance: auto !important; }
+    input.rp-checkbox::before { display: none; }
+  }
+}

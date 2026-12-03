@@ -536,6 +536,9 @@
 <link rel="stylesheet" href="../css/ration-theme.css?v=20261016">
 <script defer src="../js/pwa.js?v=20261016"></script>
 <script defer src="../js/server-wake.js?v=20261016"></script>
+<link rel="stylesheet" href="../css/portal-controls.css?v=20261202">
+<link rel="stylesheet" href="../css/portal-v2.css?v=20261202">
+<link rel="stylesheet" href="../css/loaders.css?v=20261202">
 <link rel="stylesheet" href="../css/theme.css?v=20261129">
 </head>
 
@@ -1664,6 +1667,7 @@ document.addEventListener(
                                     record,
                                     [
                                         "riceDistributed",
+                            "riceDistributedKg",
                                         "rice",
                                         "totalRice",
                                         "distributedRice"
@@ -1774,58 +1778,9 @@ document.addEventListener(
             endpoint
         ) {
 
-            const token =
-                localStorage.getItem(
-                    "rationPortalToken"
-                );
-
-
-            if (!token) {
-
-                window.location.href="login.html";
-
-                return null;
-
-            }
-
-
-            const response =
-                await fetch(
-                    apiBase +
-                    endpoint,
-                    {
-                        method: "GET",
-
-                        headers: {
-                            "Authorization":
-                                "Bearer " +
-                                token,
-
-                            "Accept":
-                                "application/json"
-                        }
-                    }
-                );
-
-
-            if (
-                response.status === 401
-            ) {
-
-                localStorage.removeItem(
-                    "rationPortalToken"
-                );
-
-                localStorage.removeItem(
-                    "rationPortalUser"
-                );
-
-                window.location.href="login.html";
-
-                return null;
-
-            }
-
+            const response = await fetch(apiBase + endpoint, {
+                headers: { Accept: "application/json" }
+            });
 
             let data = null;
 
@@ -1875,26 +1830,7 @@ document.addEventListener(
 
             try {
 
-                /*
-                 * The current backend exposes
-                 * /api/transparency/** through SecurityConfig.
-                 *
-                 * We first request the dashboard endpoint.
-                 */
-                let dashboard =
-                    await fetchJson(
-                        "/transparency/dashboard"
-                    );
-
-
-                if (
-                    dashboard === null
-                ) {
-
-                    return;
-
-                }
-
+                const dashboard = await fetchJson("/transparency/summary");
 
                 const data =
                     unwrapObject(
@@ -1947,6 +1883,7 @@ document.addEventListener(
                         [
                             "transactions",
                             "totalTransactions",
+                            "totalDistributionRecords",
                             "distributionTransactions",
                             "transactionCount"
                         ],
@@ -2186,5 +2123,8 @@ document.addEventListener(
 );
 </script>
 
+<script defer src="../js/portal-controls.js?v=20261202"></script>
+<script defer src="../js/portal-v2.js?v=20261202"></script>
+<script defer src="../js/loaders.js?v=20261202"></script>
 </body>
 </html>

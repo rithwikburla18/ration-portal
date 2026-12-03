@@ -37,6 +37,10 @@ public class User {
     @Column(name = "reset_password_token_expiry")
     private LocalDateTime resetPasswordTokenExpiry;
 
+    @JsonIgnore
+    @Column(name = "admin_totp_last_counter", insertable = false, updatable = false)
+    private Long adminTotpLastCounter;
+
     @PrePersist
     protected void onCreate() {
 

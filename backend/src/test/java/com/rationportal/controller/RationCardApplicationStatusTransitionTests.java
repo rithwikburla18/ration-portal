@@ -48,7 +48,7 @@ class RationCardApplicationStatusTransitionTests {
     void approvedApplicationCannotReturnToPending() {
         RationCardApplication application = application("APPROVED");
 
-        when(repository.findByApplicationNumber(APPLICATION_NUMBER))
+        when(repository.findForReview(APPLICATION_NUMBER))
                 .thenReturn(Optional.of(application));
 
         ResponseEntity<?> response = updateStatus("PENDING");
@@ -66,7 +66,7 @@ class RationCardApplicationStatusTransitionTests {
     void rejectedApplicationCannotBeApprovedAgain() {
         RationCardApplication application = application("REJECTED");
 
-        when(repository.findByApplicationNumber(APPLICATION_NUMBER))
+        when(repository.findForReview(APPLICATION_NUMBER))
                 .thenReturn(Optional.of(application));
 
         ResponseEntity<?> response = updateStatus("APPROVED");
@@ -84,7 +84,7 @@ class RationCardApplicationStatusTransitionTests {
     void pendingApplicationCanMoveToVerified() {
         RationCardApplication application = application("PENDING");
 
-        when(repository.findByApplicationNumber(APPLICATION_NUMBER))
+        when(repository.findForReview(APPLICATION_NUMBER))
                 .thenReturn(Optional.of(application));
 
         stubSaveReturningArgument();

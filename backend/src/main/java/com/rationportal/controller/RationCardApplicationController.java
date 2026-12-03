@@ -13,6 +13,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -28,6 +29,8 @@ public class RationCardApplicationController {
     private final ObjectMapper objectMapper;
     private final NotificationService notificationService;
     private final RationCardIssuanceService rationCardIssuanceService;
+
+    private static final Set<String> CARD_TYPES = Set.of("PHH", "AAY", "NPHH", "BPL", "APL");
 
     private static final Set<String> ALLOWED_STATUSES = Set.of(
             "SUBMITTED",
@@ -66,7 +69,7 @@ public class RationCardApplicationController {
             String headOfFamily = getString(request, "headOfFamily");
             String mobile = getString(request, "mobile");
             String email = authentication.getName();
-            String cardType = getString(request, "cardType");
+            String cardType = getString(request, "cardType").toUpperCase(Locale.ROOT);
             String address = getString(request, "address");
             String district = getString(request, "district");
             String state = getString(request, "state");
@@ -77,7 +80,6 @@ public class RationCardApplicationController {
             if (headOfFamily.isBlank()
                     || mobile.isBlank()
                     || email.isBlank()
-                    || cardType.isBlank()
                     || address.isBlank()
                     || district.isBlank()
                     || state.isBlank()
@@ -91,7 +93,11 @@ public class RationCardApplicationController {
                         ));
             }
 
-            if (headOfFamily.length() > 120 || cardType.length() > 20
+            if (!cardType.isEmpty() && !CARD_TYPES.contains(cardType)) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Choose a supported ration card type or leave it as Not sure yet."));
+            }
+            if (headOfFamily.length() > 120
                     || address.length() > 2000 || district.length() > 100
                     || state.length() > 100) {
                 return ResponseEntity.badRequest().body(Map.of(
@@ -167,7 +173,7 @@ public class RationCardApplicationController {
             application.setApplicantName(headOfFamily);
             application.setMobile(mobile);
             application.setEmail(email);
-            application.setCardType(cardType);
+            application.setCardType(cardType.isEmpty() ? null : cardType);
             application.setFamilyMembers(familyMembers.size());
 
             application.setFamilyMembersData(
@@ -333,7 +339,7 @@ public class RationCardApplicationController {
         }
 
         String normalizedStatus =
-                requestedStatus.trim().toUpperCase();
+                requestedStatus.toUpperCase(Locale.ROOT);
 
         if (!ALLOWED_STATUSES.contains(normalizedStatus)) {
 
@@ -347,7 +353,7 @@ public class RationCardApplicationController {
         }
 
         RationCardApplication application =
-                repository.findByApplicationNumber(applicationNumber)
+                repository.findForReview(applicationNumber)
                         .orElse(null);
 
         if (application == null) {
@@ -368,6 +374,24 @@ public class RationCardApplicationController {
                     "previousStatus", previousStatus == null ? "" : previousStatus,
                     "requestedStatus", normalizedStatus));
         }
+        String assignedType = getString(request, "cardType").toUpperCase(Locale.ROOT);
+        if (!assignedType.isEmpty()) {
+            if (!CARD_TYPES.contains(assignedType)) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Choose a supported ration card type."));
+            }
+            if ("APPROVED".equalsIgnoreCase(previousStatus) || "REJECTED".equalsIgnoreCase(previousStatus)) {
+                return ResponseEntity.status(409).body(Map.of(
+                        "message", "The card type cannot be changed after a final decision."));
+            }
+        }
+        String reviewedType = assignedType.isEmpty() ? application.getCardType() : assignedType;
+        if ("APPROVED".equals(normalizedStatus) && (reviewedType == null || reviewedType.isBlank())) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "message", "Assign a ration card type before approving this application."));
+        }
+
+        application.setCardType(reviewedType);
         application.setStatus(normalizedStatus);
         if ("REJECTED".equals(normalizedStatus)) {
             String reason = getString(request, "rejectionReason");

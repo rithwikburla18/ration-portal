@@ -71,6 +71,18 @@ class RationCardImportServiceTests {
     }
 
     @Test
+    void validatesUploadSizeMimeAndContentBeforeSaving() {
+        assertThrows(IllegalArgumentException.class, () -> service.importCsv(
+                new MockMultipartFile("file", "cards.csv", "text/csv", new byte[1024 * 1024 + 1])));
+        assertThrows(IllegalArgumentException.class, () -> service.importCsv(
+                new MockMultipartFile("file", "cards.csv", "image/png", new byte[]{1, 2})));
+        assertThrows(IllegalArgumentException.class, () -> service.importCsv(
+                new MockMultipartFile("file", "cards.csv", "text/csv", new byte[]{(byte) 0xff})));
+        assertThrows(IllegalArgumentException.class, () -> service.importCsv(file("cards.csv", "heading,\u0000")));
+        verify(repository, never()).saveAll(anyList());
+    }
+
+    @Test
     void defaultsMissingStatusToPendingAndRejectsUnsupportedStatus() {
         when(repository.existsByRationCardNumber("123456789012")).thenReturn(false);
         String valid = "ration_card_number,card_type,head_of_family,address,district,state\n"

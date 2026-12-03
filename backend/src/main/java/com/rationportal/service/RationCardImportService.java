@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -25,6 +27,8 @@ public class RationCardImportService {
     private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
     private static final Pattern MOBILE = Pattern.compile("^(?:\\+91)?[6-9][0-9]{9}$");
     private static final Set<String> ALLOWED_STATUSES = Set.of("PENDING", "APPROVED", "ACTIVE", "REJECTED");
+    private static final Set<String> CSV_CONTENT_TYPES = Set.of(
+            "text/csv", "text/plain", "application/vnd.ms-excel", "application/octet-stream");
 
     private final RationCardRepository repository;
     private final long maxFileBytes;
@@ -45,15 +49,23 @@ public class RationCardImportService {
             throw new IllegalArgumentException("The CSV file exceeds the allowed size limit.");
         }
         String filename = file.getOriginalFilename();
-        if (filename != null && !filename.isBlank() && !filename.toLowerCase(Locale.ROOT).endsWith(".csv")) {
+        if (filename == null || !filename.toLowerCase(Locale.ROOT).endsWith(".csv")) {
             throw new IllegalArgumentException("Only CSV files are supported.");
+        }
+        String contentType = file.getContentType();
+        if (contentType != null && !CSV_CONTENT_TYPES.contains(contentType.split(";", 2)[0].strip().toLowerCase(Locale.ROOT))) {
+            throw new IllegalArgumentException("Choose a CSV document.");
         }
 
         final String csv;
         try {
-            csv = new String(file.getBytes(), StandardCharsets.UTF_8);
-        } catch (Exception ex) {
-            throw new IllegalArgumentException("The CSV file could not be read.");
+            csv = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(file.getBytes())).toString();
+        } catch (IOException ex) {
+            throw new IllegalArgumentException("The CSV must be readable UTF-8 text.");
+        }
+        if (csv.chars().anyMatch(character -> Character.isISOControl(character)
+                && character != '\r' && character != '\n' && character != '\t')) {
+            throw new IllegalArgumentException("The CSV contains invalid control characters.");
         }
 
         List<List<String>> records = parseCsv(csv);

@@ -4,6 +4,7 @@ import com.rationportal.model.User;
 import com.rationportal.repository.UserRepository;
 import com.rationportal.repository.FpsDealerApplicationRepository;
 import com.rationportal.security.JwtService;
+import com.rationportal.security.AdminTotp;
 import com.rationportal.service.MailService;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -40,7 +41,7 @@ class AuthControllerSecurityTests {
         AuthenticationManager authenticationManager = mock(AuthenticationManager.class);
         MailService mailService = mock(MailService.class);
         FpsDealerApplicationRepository dealerApplications = mock(FpsDealerApplicationRepository.class);
-        AuthController controller = new AuthController(repository, encoder, jwtService, authenticationManager, mailService, dealerApplications);
+        AuthController controller = new AuthController(repository, encoder, jwtService, authenticationManager, mailService, dealerApplications, mock(AdminTotp.class));
         whenMissingEmail(repository);
         User known = new User();
         known.setEmail("known@example.com");
@@ -63,7 +64,7 @@ class AuthControllerSecurityTests {
         AuthenticationManager authenticationManager = mock(AuthenticationManager.class);
         MailService mailService = mock(MailService.class);
         FpsDealerApplicationRepository dealerApplications = mock(FpsDealerApplicationRepository.class);
-        AuthController controller = new AuthController(repository, encoder, jwtService, authenticationManager, mailService, dealerApplications);
+        AuthController controller = new AuthController(repository, encoder, jwtService, authenticationManager, mailService, dealerApplications, mock(AdminTotp.class));
         User known = new User();
         known.setEmail("known@example.com");
         known.setFullName("Test Citizen");
@@ -84,7 +85,7 @@ class AuthControllerSecurityTests {
         AuthenticationManager authenticationManager = mock(AuthenticationManager.class);
         MailService mailService = mock(MailService.class);
         FpsDealerApplicationRepository dealerApplications = mock(FpsDealerApplicationRepository.class);
-        AuthController controller = new AuthController(repository, encoder, jwtService, authenticationManager, mailService, dealerApplications);
+        AuthController controller = new AuthController(repository, encoder, jwtService, authenticationManager, mailService, dealerApplications, mock(AdminTotp.class));
         String oversizedEmail = "a".repeat(140) + "@example.com";
 
         ResponseEntity<?> registration = controller.register(Map.of(
@@ -108,7 +109,7 @@ class AuthControllerSecurityTests {
         AuthenticationManager authenticationManager = mock(AuthenticationManager.class);
         MailService mailService = mock(MailService.class);
         FpsDealerApplicationRepository dealerApplications = mock(FpsDealerApplicationRepository.class);
-        AuthController controller = new AuthController(repository, encoder, jwtService, authenticationManager, mailService, dealerApplications);
+        AuthController controller = new AuthController(repository, encoder, jwtService, authenticationManager, mailService, dealerApplications, mock(AdminTotp.class));
 
         String rawToken = "single-use-reset-token";
         String tokenHash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
@@ -162,7 +163,7 @@ class AuthControllerSecurityTests {
         FpsDealerApplicationRepository dealerApplications = mock(FpsDealerApplicationRepository.class);
 
         AuthController controller = new AuthController(
-                repository, encoder, jwtService, authenticationManager, mailService, dealerApplications);
+                repository, encoder, jwtService, authenticationManager, mailService, dealerApplications, mock(AdminTotp.class));
 
         Map<String, String> nullEmail = new HashMap<>();
         nullEmail.put("email", null);

@@ -98,7 +98,7 @@ public class RationCardController {
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.status(404).body(Map.of("message", ex.getMessage()));
         } catch (IllegalStateException ex) {
-            return ResponseEntity.internalServerError().body(Map.of("message", ex.getMessage()));
+            return ResponseEntity.internalServerError().body(Map.of("message", "Ration card PDF is unavailable."));
         }
     }
 

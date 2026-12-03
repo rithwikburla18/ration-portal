@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -75,7 +76,7 @@ class RationCardApplicationControllerTests {
         existing.setApplicationNumber("RCAPP-TEST123");
         existing.setEmail("citizen@example.com");
         existing.setStatus("REJECTED");
-        when(repository.findByApplicationNumber("RCAPP-TEST123")).thenReturn(Optional.of(existing));
+        when(repository.findForReview("RCAPP-TEST123")).thenReturn(Optional.of(existing));
 
         UsernamePasswordAuthenticationToken admin = new UsernamePasswordAuthenticationToken(
                 "admin@example.com", "test", List.of(new SimpleGrantedAuthority("ROLE_ADMIN")));
@@ -84,6 +85,45 @@ class RationCardApplicationControllerTests {
 
         assertEquals(409, response.getStatusCode().value());
         verify(repository, never()).save(any(RationCardApplication.class));
+    }
+
+    @Test
+    void acceptsApplicationWithoutCardType() {
+        Map<String, Object> request = validRequest();
+        request.remove("cardType");
+        when(repository.save(any(RationCardApplication.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        ResponseEntity<?> response = controller.submitApplication(request, citizen());
+
+        assertEquals(200, response.getStatusCode().value());
+        RationCardApplication saved = (RationCardApplication) response.getBody();
+        assertNull(saved.getCardType());
+        assertEquals("SUBMITTED", saved.getStatus());
+    }
+
+    @Test
+    void requiresAdministratorToAssignCardTypeBeforeIssuing() {
+        RationCardApplication application = new RationCardApplication();
+        application.setApplicationNumber("RCAPP-TEST456");
+        application.setEmail("citizen@example.com");
+        application.setStatus("PENDING");
+        when(repository.findForReview("RCAPP-TEST456")).thenReturn(Optional.of(application));
+        when(repository.save(any(RationCardApplication.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        UsernamePasswordAuthenticationToken admin = new UsernamePasswordAuthenticationToken(
+                "admin@example.com", "test", List.of(new SimpleGrantedAuthority("ROLE_ADMIN")));
+
+        ResponseEntity<?> invalid = controller.updateApplicationStatus(
+                "RCAPP-TEST456", Map.of("status", "APPROVED"), admin);
+        assertEquals(400, invalid.getStatusCode().value());
+        assertEquals("PENDING", application.getStatus());
+        verify(issuance, never()).processApplicationStatus(application);
+
+        ResponseEntity<?> valid = controller.updateApplicationStatus(
+                "RCAPP-TEST456", Map.of("status", "APPROVED", "cardType", "AAY"), admin);
+        assertEquals(200, valid.getStatusCode().value());
+        assertEquals("AAY", application.getCardType());
+        assertEquals("APPROVED", application.getStatus());
+        verify(issuance).processApplicationStatus(application);
     }
 
     private Map<String, Object> validRequest() {

@@ -2,17 +2,19 @@ package com.rationportal.controller;
 
 import com.rationportal.repository.DistributionLogRepository;
 import com.rationportal.repository.FamilyMemberRepository;
+import com.rationportal.repository.FpsDealerApplicationRepository;
 import com.rationportal.repository.GrievanceRepository;
 import com.rationportal.repository.RationCardApplicationRepository;
 import com.rationportal.repository.RationCardRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
 import java.util.LinkedHashMap;
+import java.util.Objects;
 import java.util.Map;
 
 @RestController
@@ -24,19 +26,22 @@ public class TransparencyController {
     private final DistributionLogRepository distributionLogRepository;
     private final RationCardApplicationRepository applicationRepository;
     private final GrievanceRepository grievanceRepository;
+    private final FpsDealerApplicationRepository dealerApplications;
 
     public TransparencyController(
             RationCardRepository rationCardRepository,
             FamilyMemberRepository familyMemberRepository,
             DistributionLogRepository distributionLogRepository,
             RationCardApplicationRepository applicationRepository,
-            GrievanceRepository grievanceRepository) {
+            GrievanceRepository grievanceRepository,
+            FpsDealerApplicationRepository dealerApplications) {
 
         this.rationCardRepository = rationCardRepository;
         this.familyMemberRepository = familyMemberRepository;
         this.distributionLogRepository = distributionLogRepository;
         this.applicationRepository = applicationRepository;
         this.grievanceRepository = grievanceRepository;
+        this.dealerApplications = dealerApplications;
     }
 
     private boolean isAuthenticated(
@@ -61,14 +66,6 @@ public class TransparencyController {
     @GetMapping("/summary")
     public ResponseEntity<?> summary(
             Authentication authentication) {
-
-        if (!isAuthenticated(authentication)) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of(
-                            "message",
-                            "Authentication required."
-                    ));
-        }
 
         Map<String, Object> result =
                 new LinkedHashMap<>();
@@ -110,16 +107,10 @@ public class TransparencyController {
                 grievanceRepository.count()
         );
 
-        /*
-         * Identify the authenticated authority.
-         * This is generated server-side.
-         */
-        result.put(
-                "accessLevel",
-                isAdmin(authentication)
-                        ? "ADMIN"
-                        : "CITIZEN"
-        );
+        result.put("riceDistributedKg",
+                Objects.requireNonNullElse(distributionLogRepository.sumQuantityKg(), BigDecimal.ZERO));
+        result.put("activeFps", dealerApplications.countByStatusIgnoreCase("APPROVED"));
+        result.put("accessLevel", isAdmin(authentication) ? "ADMIN" : isAuthenticated(authentication) ? "CITIZEN" : "PUBLIC");
 
         return ResponseEntity.ok(result);
     }

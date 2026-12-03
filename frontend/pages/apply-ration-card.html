@@ -543,6 +543,9 @@
 <link rel="stylesheet" href="../css/ration-theme.css?v=20261016">
 <script defer src="../js/pwa.js?v=20261016"></script>
 <script defer src="../js/server-wake.js?v=20261016"></script>
+<link rel="stylesheet" href="../css/portal-controls.css?v=20261202">
+<link rel="stylesheet" href="../css/portal-v2.css?v=20261202">
+<link rel="stylesheet" href="../css/loaders.css?v=20261202">
 <link rel="stylesheet" href="../css/theme.css?v=20261129">
 </head>
 
@@ -802,35 +805,18 @@
 
                             <div class="form-group">
 
-                                <label for="cardType">
-                                    Ration Card Type
-                                    <span class="required">*</span>
-                                </label>
+                                <label for="cardType">Ration Card Type</label>
 
-                                <select
-                                    class="form-control"
-                                    id="cardType"
-                                    name="cardType"
-                                    required
-                                >
-
-                                    <option value="">
-                                        Select card type
-                                    </option>
-
-                                    <option value="PHH">
-                                        Priority Household (PHH)
-                                    </option>
-
-                                    <option value="AAY">
-                                        Antyodaya Anna Yojana (AAY)
-                                    </option>
-
-                                    <option value="NPHH">
-                                        Non-Priority Household (NPHH)
-                                    </option>
-
+                                <select class="form-control" id="cardType" name="cardType"
+                                        aria-describedby="cardTypeHelp">
+                                    <option value="">Not sure yet</option>
+                                    <option value="PHH">Priority Household (PHH)</option>
+                                    <option value="AAY">Antyodaya Anna Yojana (AAY)</option>
+                                    <option value="NPHH">Non-Priority Household (NPHH)</option>
                                 </select>
+                                <small id="cardTypeHelp" style="display:block;margin-top:.5rem;color:var(--ivory)">
+                                    Select your card type. If you are unsure, leave “Not sure yet” and an administrator will assign a type during review.
+                                </small>
 
                             </div>
 
@@ -1723,17 +1709,6 @@
                     }
 
 
-                    if (!cardType) {
-
-                        showMessage(
-                            "Please select a ration card type.",
-                            "error"
-                        );
-
-                        return;
-                    }
-
-
                     if (!address || !district || !state) {
 
                         showMessage(
@@ -2038,5 +2013,8 @@
         });
     </script>
 
+<script defer src="../js/portal-controls.js?v=20261202"></script>
+<script defer src="../js/portal-v2.js?v=20261202"></script>
+<script defer src="../js/loaders.js?v=20261202"></script>
 </body>
 </html>

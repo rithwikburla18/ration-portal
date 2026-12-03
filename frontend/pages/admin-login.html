@@ -368,6 +368,9 @@
 <link rel="stylesheet" href="../css/ration-theme.css?v=20261016">
 <script defer src="../js/pwa.js?v=20261016"></script>
 <script defer src="../js/server-wake.js?v=20261016"></script>
+<link rel="stylesheet" href="../css/portal-controls.css?v=20261202">
+<link rel="stylesheet" href="../css/portal-v2.css?v=20261202">
+<link rel="stylesheet" href="../css/loaders.css?v=20261202">
 <link rel="stylesheet" href="../css/theme.css?v=20261129">
 </head>
 
@@ -491,6 +494,12 @@
 
                 </div>
 
+            </div>
+
+            <div class="form-group" id="adminMfaField" hidden>
+                <label for="adminTotp">Authenticator code</label>
+                <input id="adminTotp" type="text" inputmode="numeric" autocomplete="one-time-code"
+                    pattern="[0-9]{6}" maxlength="6" placeholder="Six-digit code">
             </div>
 
             <div class="terms-row" id="adminTermsRow">
@@ -893,7 +902,8 @@
                             body:
                                 JSON.stringify({
                                     email: email,
-                                    password: password
+                                    password: password,
+                                    totp: document.getElementById("adminTotp").value
                                 }),
 
                             signal:
@@ -916,6 +926,10 @@
                 }
 
                 if (!response.ok) {
+                    if (data?.code === "ADMIN_MFA_REQUIRED") {
+                        document.getElementById("adminMfaField").hidden = false;
+                        document.getElementById("adminTotp").focus();
+                    }
 
                     const errorMessage =
                         data &&
@@ -1070,5 +1084,8 @@
 
 </script>
 
+<script defer src="../js/portal-controls.js?v=20261202"></script>
+<script defer src="../js/portal-v2.js?v=20261202"></script>
+<script defer src="../js/loaders.js?v=20261202"></script>
 </body>
 </html>

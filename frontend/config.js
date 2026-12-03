@@ -411,6 +411,16 @@
                 }
             }
 
+            // Preserve campaign context on portal submissions without sending it to third parties.
+            if (typeof input === "string" && ["POST", "PUT", "PATCH"].includes(requestInit.method?.toUpperCase())) {
+                const target = new URL(input, location.href);
+                const api = new URL(window.RATION_API_BASE, location.href);
+                const canTrack = localStorage.getItem("portalCookieConsent") === "accepted";
+                if (canTrack && target.origin === api.origin && target.pathname.startsWith(api.pathname.replace(/\/$/, "") + "/")) {
+                    window.rationCampaign?.forEach((value, key) => target.searchParams.set(key, value));
+                    input = target.href;
+                }
+            }
             return originalFetch(
                 input,
                 requestInit

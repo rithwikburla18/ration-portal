@@ -43,8 +43,6 @@
     >
 
     <script src="../js/i18n.js?v=20261016"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>tailwind.config={theme:{extend:{colors:{portal:{navy:"#460c18",saffron:"#f28f1c",green:"#138808"}}}}};</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
 
 
@@ -103,6 +101,9 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 <link rel="stylesheet" href="../css/ration-theme.css?v=20261016">
 <script defer src="../js/pwa.js?v=20261016"></script>
 <script defer src="../js/server-wake.js?v=20261016"></script>
+<link rel="stylesheet" href="../css/portal-controls.css?v=20261202">
+<link rel="stylesheet" href="../css/portal-v2.css?v=20261202">
+<link rel="stylesheet" href="../css/loaders.css?v=20261202">
 <link rel="stylesheet" href="../css/theme.css?v=20261129">
 </head>
 
@@ -982,6 +983,16 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
                     );
 
 
+                const cardTypes = ["PHH", "AAY", "NPHH", "BPL", "APL"];
+                const currentType = String(application.cardType || "");
+                const canAssignType = ["SUBMITTED", "PENDING", "VERIFIED"].includes(currentStatus);
+                const typeControl = canAssignType
+                    ? `<select class="status-select card-type-select" aria-label="Card type for ${safeApplicationNumber}">
+                           <option value="" ${cardTypes.includes(currentType) ? "disabled" : ""}>${currentType && !cardTypes.includes(currentType) ? escapeHtml(currentType) : "Not sure yet"}</option>
+                           ${cardTypes.map(type => `<option value="${type}" ${type === currentType ? "selected" : ""}>${type}</option>`).join("")}
+                       </select>`
+                    : escapeHtml(currentType || "Not assigned");
+
                 row.innerHTML = `
 
                     <td>
@@ -1012,10 +1023,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
                     </td>
 
                     <td>
-                        ${escapeHtml(
-                            application.cardType ||
-                            "—"
-                        )}
+                        ${typeControl}
                     </td>
 
                     <td>
@@ -1035,6 +1043,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 
                         <select
                             class="status-select"
+                            aria-label="Status for ${safeApplicationNumber}"
                             data-application-number="${safeApplicationNumber}"
                         >
 
@@ -1113,13 +1122,20 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 
                         const select =
                             row.querySelector(
-                                ".status-select"
+                                ".status-select:not(.card-type-select)"
                             );
+                        const assignedType = row.querySelector(".card-type-select")?.value;
 
+                        if (select.value === "APPROVED" && !assignedType && !currentType) {
+                            showMessage("Assign a ration card type before approving this application.", "error");
+                            row.querySelector(".card-type-select")?.focus();
+                            return;
+                        }
 
                         updateApplicationStatus(
                             applicationNumber,
                             select.value,
+                            assignedType && assignedType !== currentType ? assignedType : undefined,
                             this
                         );
 
@@ -1290,6 +1306,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
     async function updateApplicationStatus(
         applicationNumber,
         status,
+        cardType,
         button
     ) {
 
@@ -1345,8 +1362,8 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
                         },
                         body:
                             JSON.stringify({
-                                status:
-                                    status
+                                status,
+                                cardType
                             })
                     }
                 );
@@ -1786,6 +1803,9 @@ async function decide(id,status,reason){if(!id){msg.textContent="This dealer rec
 load()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initDealerAdmin);else initDealerAdmin();
 })();
-</script></body>
+</script><script defer src="../js/portal-controls.js?v=20261202"></script>
+<script defer src="../js/portal-v2.js?v=20261202"></script>
+<script defer src="../js/loaders.js?v=20261202"></script>
+</body>
 
 </html>
